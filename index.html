@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qly7Oce7g988Yr8xI5Ylht1vtQWrLgWzCVDHzpSjxs4='; style-src 'sha256-WjSY/ltTZTJTkvKFNiKht9APf5LB9VL0PPdKehcJIzw='; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';">
-  <meta name="description" content="Caderno digital interativo de acompanhamento do Plano de Estudos Completo em Engenharia de Software e Inglês.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GBNJxMGB8SLVungeX2OrqK9yKBcL22BmHmPmcy6WhPw='; style-src 'sha256-1PA+hU60TZ/FxR6O1JmS3wkPb/NH1h9HuZA1PKa6gnA='; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="description" content="Caderno digital interativo de acompanhamento do Plano de Estudos Completo em Engenharia de Software, Inglês e Matemática para Programação.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23EDE7F6'/%3E%3Cpath d='M8 23.5A2.5 2.5 0 0 1 10.5 21H24V7H10.5A2.5 2.5 0 0 0 8 9.5z' fill='%23FCE4EC' stroke='%2368489C' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 12h7M12.5 16h5' stroke='%2368489C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <title>Caderno de Estudos — Engenharia de Software &amp; Inglês</title>
+  <title>Caderno de Estudos — Engenharia de Software, Inglês &amp; Matemática</title>
   <style>
     /* Fontes hospedadas localmente (zero dependência de CDN externa) */
     @font-face {
@@ -371,6 +371,7 @@
     .module-dot.basic { background: var(--pastel-pink-strong); }
     .module-dot.advanced { background: var(--pastel-lilac-strong); }
     .module-dot.english { background: var(--pastel-mint-strong); }
+    .module-dot.math { background: var(--pastel-peach-strong); }
 
     .save-status-pill {
       display: inline-flex;
@@ -442,7 +443,7 @@
 
     .module-tabs-list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -484,6 +485,11 @@
       border-color: rgba(128, 203, 196, 0.65);
     }
 
+    .module-tab-btn[data-tab-id="math"].is-active {
+      background: linear-gradient(135deg, rgba(255, 243, 224, 0.96), rgba(237, 231, 246, 0.92));
+      border-color: rgba(255, 204, 128, 0.72);
+    }
+
     .module-tab-dot {
       width: 10px;
       height: 10px;
@@ -497,6 +503,10 @@
 
     .module-tab-dot.english {
       background: linear-gradient(135deg, var(--pastel-mint-strong), var(--pastel-pink-strong));
+    }
+
+    .module-tab-dot.math {
+      background: linear-gradient(135deg, var(--pastel-peach-strong), var(--pastel-lilac-strong));
     }
 
     .module-tab-badge {
@@ -698,6 +708,10 @@
 
     .module-banner.module-english {
       background: linear-gradient(90deg, rgba(224, 242, 241, 0.95), rgba(252, 228, 236, 0.86));
+    }
+
+    .module-banner.module-math {
+      background: linear-gradient(90deg, rgba(255, 243, 224, 0.95), rgba(237, 231, 246, 0.88));
     }
 
     .module-banner[hidden] {
@@ -1907,6 +1921,12 @@
       }
     }
 
+    @media (max-width: 560px) {
+      .module-tabs-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1932,13 +1952,13 @@
           </div>
           <div>
             <span class="brand-kicker">Caderno Digital de Estudos</span>
-            <h1 class="hero-title">Plano de Estudos Completo: Engenharia de Software &amp; Inglês</h1>
-            <p class="hero-subtitle">Trilha Completa de Engenharia de Software (36 semanas) + Módulo de Estudos de Inglês (12 semanas) • Linguagem base sugerida: Python.</p>
+            <h1 class="hero-title">Plano de Estudos Completo: Engenharia de Software, Inglês &amp; Matemática</h1>
+            <p class="hero-subtitle">Trilha Completa de Engenharia de Software (36 semanas) + Inglês (12 semanas) + Matemática para Programação (4 módulos) • Linguagem base sugerida: Python.</p>
           </div>
         </div>
         <div class="meta-chips" aria-label="Resumo da trilha">
-          <span class="meta-chip pink">11 Fases</span>
-          <span class="meta-chip lilac">Dev + Inglês</span>
+          <span class="meta-chip pink">15 Fases</span>
+          <span class="meta-chip lilac">Dev + Inglês + Mat</span>
           <span class="meta-chip mint">1h30–2h/dia</span>
           <span class="meta-chip peach">Regra 30/70</span>
         </div>
@@ -1968,6 +1988,10 @@
             <span class="module-pill">
               <span class="module-dot english" aria-hidden="true"></span>
               <span id="mod-english-progress-text">Estudos de Inglês: 0/0</span>
+            </span>
+            <span class="module-pill">
+              <span class="module-dot math" aria-hidden="true"></span>
+              <span id="mod-math-progress-text">Matemática: 0/0</span>
             </span>
           </div>
           <span id="last-saved-indicator" class="save-status-pill" aria-live="polite">Pronto para começar</span>
@@ -2009,6 +2033,20 @@
               <span>Inglês</span>
               <span id="tab-english-badge" class="module-tab-badge">0/0</span>
             </button>
+            <button
+              id="tab-math"
+              type="button"
+              class="module-tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="phases-container"
+              data-tab-id="math"
+              aria-label="Abrir aba de Matemática para Programação"
+            >
+              <span class="module-tab-dot math" aria-hidden="true"></span>
+              <span>Matemática</span>
+              <span id="tab-math-badge" class="module-tab-badge">0/0</span>
+            </button>
           </div>
         </nav>
 
@@ -2040,6 +2078,7 @@
                 <option value="mod-1">Módulo I — Nível Básico (Fases 1 a 4)</option>
                 <option value="mod-2">Módulo II — Nível Avançado (Fases 5 a 8)</option>
                 <option value="mod-english">Estudos de Inglês (Fases 1 a 3)</option>
+                <option value="mod-math">Matemática para Programação (Módulos 1 a 4)</option>
               </select>
             </div>
           </div>
@@ -2347,7 +2386,8 @@
 
       const TABS = [
         { id: 'dev', label: 'Desenvolvimento', moduleIds: ['mod-1', 'mod-2'], defaultPhaseId: 'phase-1' },
-        { id: 'english', label: 'Inglês', moduleIds: ['mod-english'], defaultPhaseId: 'phase-en-1' }
+        { id: 'english', label: 'Inglês', moduleIds: ['mod-english'], defaultPhaseId: 'phase-en-1' },
+        { id: 'math', label: 'Matemática', moduleIds: ['mod-math'], defaultPhaseId: 'math-m1' }
       ];
 
       const TAB_BY_ID = new Map(TABS.map((t) => [t.id, t]));
@@ -2370,6 +2410,12 @@
           shortTitle: 'Estudos de Inglês',
           bannerTitle: 'Estudos de Inglês — Base, Conversação e Imersão Prática (Semanas 1–12)',
           className: 'module-english'
+        },
+        {
+          id: 'mod-math',
+          shortTitle: 'Matemática',
+          bannerTitle: 'Matemática para Programação — Álgebra, Lógica Discreta, Álgebra Linear e Cálculo (4 Módulos)',
+          className: 'module-math'
         }
       ];
 
@@ -2953,6 +2999,250 @@
               detail: 'Completar ao menos 4 resumos semanais escritos em inglês e ler uma seção de documentação técnica diretamente no idioma original.'
             }
           ]
+        },
+        {
+          id: 'math-m1',
+          number: 1,
+          badgeText: 'M1',
+          labelPrefix: 'Módulo',
+          moduleId: 'mod-math',
+          theme: 'peach',
+          weeks: 'Etapa 1 • Base',
+          title: 'Matemática Básica e Álgebra',
+          objective: 'Consolidar a base aritmética, algébrica e funcional necessária para raciocínio lógico, modelagem e análise de complexidade (Big O).',
+          tasks: [
+            {
+              id: 'math-m1-t1',
+              period: 'Tópico 1.1',
+              category: 'study',
+              categoryLabel: 'Aritmética',
+              title: 'Frações, razões, proporções e porcentagens',
+              detail: 'Operações com frações, regra de três simples e composta, escala proporcional, variação percentual e aplicação em cálculos de métricas e taxas.'
+            },
+            {
+              id: 'math-m1-t2',
+              period: 'Tópico 1.2',
+              category: 'study',
+              categoryLabel: 'Base Numérica',
+              title: 'Potenciação, radiciação e notação científica',
+              detail: 'Propriedades de potências e raízes, potências de base 2 (bits/bytes), ordens de grandeza e representação em notação científica (ponto flutuante).'
+            },
+            {
+              id: 'math-m1-t3',
+              period: 'Tópico 1.3',
+              category: 'study',
+              categoryLabel: 'Álgebra',
+              title: 'Expressões algébricas e equações de 1º e 2º grau',
+              detail: 'Manipulação e simplificação de expressões, fatoração, resolução de equações lineares e quadráticas (Bhaskara/vértice) e isolamento de incógnitas.'
+            },
+            {
+              id: 'math-m1-t4',
+              period: 'Tópico 1.4',
+              category: 'study',
+              categoryLabel: 'Funções & Big O',
+              title: 'Funções (afim, quadrática, exponencial e logarítmica — base para análise Big O)',
+              detail: 'Domínio, imagem, comportamento de crescimento de O(1), O(log n), O(n), O(n²) e O(2^n), e propriedades de logaritmos aplicadas a busca binária e árvores.'
+            },
+            {
+              id: 'math-m1-t5',
+              period: 'Tópico 1.5',
+              category: 'study',
+              categoryLabel: 'Gráficos',
+              title: 'Leitura e interpretação de gráficos',
+              detail: 'Identificar inclinação, interceptos, tendências, escalas lineares vs. logarítmicas e interpretar gráficos de desempenho, latência e crescimento.'
+            },
+            {
+              id: 'math-m1-t6',
+              period: 'Prática 1.6',
+              category: 'project',
+              categoryLabel: 'Prática',
+              title: 'Prática: resolver lista de exercícios aplicados a lógica de código',
+              detail: 'Resolver e codificar exercícios em Python envolvendo porcentagens, potências de 2, equações e comparação empírica de funções lineares, quadráticas e logarítmicas.'
+            }
+          ]
+        },
+        {
+          id: 'math-m2',
+          number: 2,
+          badgeText: 'M2',
+          labelPrefix: 'Módulo',
+          moduleId: 'mod-math',
+          theme: 'lilac',
+          weeks: 'Etapa 2 • Discreta',
+          title: 'Lógica e Matemática Discreta',
+          objective: 'Dominar o raciocínio formal por trás de condicionais, estruturas de dados, contagem, probabilidade e grafos.',
+          tasks: [
+            {
+              id: 'math-m2-t1',
+              period: 'Tópico 2.1',
+              category: 'study',
+              categoryLabel: 'Lógica',
+              title: 'Lógica proposicional, conectivos e tabela verdade',
+              detail: 'Proposições, negação, conjunção (AND), disjunção (OR), implicação e bicondicional construindo tabelas-verdade para validar expressões booleanas.'
+            },
+            {
+              id: 'math-m2-t2',
+              period: 'Tópico 2.2',
+              category: 'study',
+              categoryLabel: 'Lógica',
+              title: 'Equivalências lógicas e Leis de De Morgan',
+              detail: 'Simplificar condicionais complexas em código usando contrapositiva, distributiva e Leis de De Morgan: !(A && B) ≡ !A || !B.'
+            },
+            {
+              id: 'math-m2-t3',
+              period: 'Tópico 2.3',
+              category: 'study',
+              categoryLabel: 'Conjuntos',
+              title: 'Teoria dos conjuntos e operações (união, interseção, diferença)',
+              detail: 'Pertinência, subconjuntos, complemento, produto cartesiano e aplicação direta em sets no Python e operações JOIN/UNION/EXCEPT em SQL.'
+            },
+            {
+              id: 'math-m2-t4',
+              period: 'Tópico 2.4',
+              category: 'study',
+              categoryLabel: 'Combinatória',
+              title: 'Análise combinatória (princípio multiplicativo, permutação e combinação)',
+              detail: 'Contar cenários possíveis, espaço de busca, força bruta, geração de senhas/chaves e escolha de subconjuntos sem e com repetição.'
+            },
+            {
+              id: 'math-m2-t5',
+              period: 'Tópico 2.5',
+              category: 'study',
+              categoryLabel: 'Probabilidade',
+              title: 'Probabilidade básica e condicional',
+              detail: 'Espaço amostral, eventos independentes, probabilidade condicional, noção do Teorema de Bayes e aplicação em testes A/B, hash e classificação.'
+            },
+            {
+              id: 'math-m2-t6',
+              period: 'Tópico 2.6',
+              category: 'study',
+              categoryLabel: 'Grafos & Recorrência',
+              title: 'Relações, recorrência e introdução a grafos',
+              detail: 'Relações de recorrência (recursão e divisão e conquista), vértices, arestas, grafos direcionados/ponderados e representação por lista e matriz de adjacência.'
+            }
+          ]
+        },
+        {
+          id: 'math-m3',
+          number: 3,
+          badgeText: 'M3',
+          labelPrefix: 'Módulo',
+          moduleId: 'mod-math',
+          theme: 'mint',
+          weeks: 'Etapa 3 • Linear',
+          title: 'Álgebra Linear e Geometria Analítica',
+          objective: 'Compreender vetores, matrizes e transformações lineares — alicerce de computação gráfica, jogos, ciência de dados e IA.',
+          tasks: [
+            {
+              id: 'math-m3-t1',
+              period: 'Tópico 3.1',
+              category: 'study',
+              categoryLabel: 'Geometria',
+              title: 'Plano cartesiano, distância entre pontos e retas',
+              detail: 'Coordenadas 2D/3D, distância euclidiana e de Manhattan, ponto médio e equação da reta para posicionamento, colisões e regressão linear.'
+            },
+            {
+              id: 'math-m3-t2',
+              period: 'Tópico 3.2',
+              category: 'study',
+              categoryLabel: 'Vetores',
+              title: 'Vetores (operações, norma e produto escalar)',
+              detail: 'Soma, multiplicação por escalar, módulo/normalização, produto escalar e similaridade por cosseno (base de embeddings e buscas vetoriais).'
+            },
+            {
+              id: 'math-m3-t3',
+              period: 'Tópico 3.3',
+              category: 'study',
+              categoryLabel: 'Matrizes',
+              title: 'Matrizes (soma, multiplicação e transposta)',
+              detail: 'Representação tabular de dados, dimensões compatíveis, produto matricial, matriz transposta e identidade aplicadas em NumPy e redes neurais.'
+            },
+            {
+              id: 'math-m3-t4',
+              period: 'Tópico 3.4',
+              category: 'study',
+              categoryLabel: 'Matrizes',
+              title: 'Determinantes e matriz inversa',
+              detail: 'Significado geométrico do determinante (fator de escala/área), critério de invertibilidade e cálculo da inversa em matrizes 2x2 e 3x3.'
+            },
+            {
+              id: 'math-m3-t5',
+              period: 'Tópico 3.5',
+              category: 'study',
+              categoryLabel: 'Sistemas',
+              title: 'Sistemas lineares (eliminação de Gauss)',
+              detail: 'Escrever sistemas na forma matricial Ax = b, escalonar por eliminação de Gauss e classificar soluções (única, infinitas ou impossível).'
+            },
+            {
+              id: 'math-m3-t6',
+              period: 'Tópico 3.6',
+              category: 'study',
+              categoryLabel: 'Transformações',
+              title: 'Transformações lineares (base para gráficos e IA)',
+              detail: 'Visualizar matrizes como funções que rotacionam, escalam, projetam e cisalham o espaço, conectando com renderização 2D/3D e camadas lineares de IA.'
+            }
+          ]
+        },
+        {
+          id: 'math-m4',
+          number: 4,
+          badgeText: 'M4',
+          labelPrefix: 'Módulo',
+          moduleId: 'mod-math',
+          theme: 'pink',
+          weeks: 'Etapa 4 • Cálculo',
+          title: 'Cálculo e Análise',
+          objective: 'Entender taxas de variação, otimização por gradiente e acumulação contínua para modelagem, simulações e aprendizado de máquina.',
+          tasks: [
+            {
+              id: 'math-m4-t1',
+              period: 'Tópico 4.1',
+              category: 'study',
+              categoryLabel: 'Limites',
+              title: 'Conceito intuitivo de limites e continuidade',
+              detail: 'Comportamento de funções próximo a um ponto e no infinito, limites laterais, assíntotas e noção de continuidade para análise assintótica.'
+            },
+            {
+              id: 'math-m4-t2',
+              period: 'Tópico 4.2',
+              category: 'study',
+              categoryLabel: 'Derivadas',
+              title: 'Derivadas e taxa de variação',
+              detail: 'Interpretar a derivada como taxa de variação instantânea e inclinação da reta tangente, aproximando numericamente por diferenças finitas.'
+            },
+            {
+              id: 'math-m4-t3',
+              period: 'Tópico 4.3',
+              category: 'study',
+              categoryLabel: 'Derivadas',
+              title: 'Regras de derivação e regra da cadeia',
+              detail: 'Regras da potência, soma, produto, quociente e regra da cadeia para funções compostas — fundamento matemático do backpropagation.'
+            },
+            {
+              id: 'math-m4-t4',
+              period: 'Tópico 4.4',
+              category: 'study',
+              categoryLabel: 'Otimização',
+              title: 'Máximos, mínimos e otimização (noção de gradiente)',
+              detail: 'Pontos críticos, concavidade, derivadas parciais e vetor gradiente apontando a direção de maior crescimento (e descida do gradiente para minimizar erros).'
+            },
+            {
+              id: 'math-m4-t5',
+              period: 'Tópico 4.5',
+              category: 'study',
+              categoryLabel: 'Integrais',
+              title: 'Integrais indefinidas e definidas (área sob a curva)',
+              detail: 'Antiderivadas, Teorema Fundamental do Cálculo, cálculo de área sob a curva e aproximação numérica (soma de Riemann e regra do trapézio).'
+            },
+            {
+              id: 'math-m4-t6',
+              period: 'Prática 4.6',
+              category: 'project',
+              categoryLabel: 'Prática',
+              title: 'Prática: aplicar conceitos de variação e otimização em problemas computacionais',
+              detail: 'Implementar em Python um algoritmo simples de descida do gradiente para minimizar uma função de custo e aproximação numérica de integral definida.'
+            }
+          ]
         }
       ];
 
@@ -3008,6 +3298,16 @@
             'Fale desde a Semana 1: narrar sua rotina em voz alta e conversar com IA destrava a pronúncia sem pressão.',
             'Conecte com tecnologia: troque o idioma do VS Code/GitHub para inglês e leia documentações oficiais aos poucos.'
           ]
+        },
+        {
+          id: 'guide-math',
+          title: 'Hábitos de Estudo — Matemática',
+          items: [
+            'Conecte cada conceito ao código: teste fórmulas, gráficos, matrizes e derivadas numéricas em pequenos scripts Python.',
+            'Priorize intuição visual: observe gráficos de funções, vetores e inclinações antes de memorizar regras.',
+            'Prática ativa com caderno e lápis: resolva exercícios variados antes de conferir o gabarito.',
+            'Revisite a base sem pressa: álgebra, logaritmos e lógica proposicional aparecem diariamente em algoritmos, SQL e análise Big O.'
+          ]
         }
       ];
 
@@ -3055,7 +3355,7 @@
 
       const uiState = {
         activeTab: 'dev',
-        expandedPhases: new Set(['phase-1', 'phase-en-1']),
+        expandedPhases: new Set(['phase-1', 'phase-en-1', 'math-m1']),
         lastSavedAt: null
       };
 
@@ -3452,6 +3752,7 @@
       const tabBtns = Array.from(document.querySelectorAll('[data-tab-id]'));
       const tabDevBadgeEl = document.getElementById('tab-dev-badge');
       const tabEnglishBadgeEl = document.getElementById('tab-english-badge');
+      const tabMathBadgeEl = document.getElementById('tab-math-badge');
 
       const overallCountTextEl = document.getElementById('overall-count-text');
       const overallPercentBadgeEl = document.getElementById('overall-percent-badge');
@@ -3460,6 +3761,12 @@
       const mod1ProgressTextEl = document.getElementById('mod1-progress-text');
       const mod2ProgressTextEl = document.getElementById('mod2-progress-text');
       const modEnglishProgressTextEl = document.getElementById('mod-english-progress-text');
+      const modMathProgressTextEl = document.getElementById('mod-math-progress-text');
+
+      function getPhaseHeading(phase) {
+        const prefix = phase.labelPrefix || 'Fase';
+        return `${prefix} ${phase.number}: ${phase.title}`;
+      }
 
       function populatePhaseFilterOptions() {
         const activeTab = TAB_BY_ID.get(uiState.activeTab) || TABS[0];
@@ -3468,7 +3775,9 @@
 
         const allOpt = document.createElement('option');
         allOpt.value = 'all';
-        allOpt.textContent = `Todas as fases de ${activeTab.label}`;
+        allOpt.textContent = activeTab.id === 'math'
+          ? 'Todos os módulos de Matemática'
+          : `Todas as fases de ${activeTab.label}`;
         frag.appendChild(allOpt);
 
         if (activeTab.id === 'dev') {
@@ -3486,7 +3795,8 @@
         const groupLabels = {
           'mod-1': 'Módulo I — Nível Básico',
           'mod-2': 'Módulo II — Nível Avançado',
-          'mod-english': 'Estudos de Inglês'
+          'mod-english': 'Estudos de Inglês',
+          'mod-math': 'Matemática para Programação'
         };
 
         for (const mod of MODULES) {
@@ -3500,7 +3810,7 @@
           if (!allowedModules.has(phase.moduleId)) continue;
           const opt = document.createElement('option');
           opt.value = phase.id;
-          opt.textContent = `Fase ${phase.number}: ${phase.title} (${phase.weeks})`;
+          opt.textContent = `${getPhaseHeading(phase)} (${phase.weeks})`;
           const targetGroup = optGroupsByMod.get(phase.moduleId);
           if (targetGroup) {
             targetGroup.appendChild(opt);
@@ -3659,12 +3969,13 @@
           }
 
           const isExpanded = uiState.expandedPhases.has(phase.id);
+          const phaseHeading = getPhaseHeading(phase);
 
           const section = document.createElement('section');
           section.className = `phase-card theme-${phase.theme}`;
           if (isExpanded) section.classList.add('is-open');
           section.dataset.phaseId = phase.id;
-          section.setAttribute('aria-label', `Fase ${phase.number}: ${phase.title}`);
+          section.setAttribute('aria-label', phaseHeading);
 
           const collapseId = `phase-body-${phase.id}`;
 
@@ -3674,7 +3985,7 @@
           headerBtn.className = 'phase-header-btn';
           headerBtn.setAttribute('aria-expanded', String(isExpanded));
           headerBtn.setAttribute('aria-controls', collapseId);
-          headerBtn.setAttribute('aria-label', `Expandir ou recolher Fase ${phase.number}: ${phase.title}`);
+          headerBtn.setAttribute('aria-label', `Expandir ou recolher ${phaseHeading}`);
 
           const headerTop = document.createElement('div');
           headerTop.className = 'phase-header-top';
@@ -3700,7 +4011,7 @@
 
           const titleEl = document.createElement('h3');
           titleEl.className = 'phase-title';
-          titleEl.textContent = `Fase ${phase.number}: ${phase.title}`;
+          titleEl.textContent = phaseHeading;
 
           headings.appendChild(weeksRow);
           headings.appendChild(titleEl);
@@ -3761,7 +4072,7 @@
           phaseNoteBtn.type = 'button';
           phaseNoteBtn.className = 'note-toggle-btn';
           phaseNoteBtn.setAttribute('aria-haspopup', 'dialog');
-          phaseNoteBtn.setAttribute('aria-label', `Ver ou editar notas da Fase ${phase.number}: ${phase.title}`);
+          phaseNoteBtn.setAttribute('aria-label', `Ver ou editar notas — ${phaseHeading}`);
 
           const phaseNoteIcon = createSvgIcon([
             { tag: 'path', attrs: { d: 'M12 20h9' } },
@@ -3908,12 +4219,15 @@
         const m1 = moduleStatsMap.get('mod-1');
         const m2 = moduleStatsMap.get('mod-2');
         const mEn = moduleStatsMap.get('mod-english');
+        const mMath = moduleStatsMap.get('mod-math');
         mod1ProgressTextEl.textContent = `Módulo I (Básico): ${m1.done}/${m1.total}`;
         mod2ProgressTextEl.textContent = `Módulo II (Avançado): ${m2.done}/${m2.total}`;
         modEnglishProgressTextEl.textContent = `Estudos de Inglês: ${mEn.done}/${mEn.total}`;
+        modMathProgressTextEl.textContent = `Matemática: ${mMath.done}/${mMath.total}`;
 
         tabDevBadgeEl.textContent = `${m1.done + m2.done}/${m1.total + m2.total}`;
         tabEnglishBadgeEl.textContent = `${mEn.done}/${mEn.total}`;
+        tabMathBadgeEl.textContent = `${mMath.done}/${mMath.total}`;
       }
 
       function updatePhaseProgressUI(phaseId) {
@@ -4146,7 +4460,7 @@
 
         notesModalPhaseBadgeEl.textContent = phase.badgeText || `F${phase.number}`;
         notesModalPhaseWeeksEl.textContent = phase.weeks;
-        notesModalTitleEl.textContent = `Fase ${phase.number}: ${phase.title}`;
+        notesModalTitleEl.textContent = getPhaseHeading(phase);
 
         const frag = document.createDocumentFragment();
         for (const task of phase.tasks) {
@@ -4517,7 +4831,7 @@
           completedCycles: 0,
           muted: pomodoro.muted,
           activeTab: uiState.activeTab,
-          expandedPhases: new Set(['phase-1', 'phase-en-1']),
+          expandedPhases: new Set(['phase-1', 'phase-en-1', 'math-m1']),
           lastSavedAt: Date.now()
         });
         syncAllTaskAndPhaseDOM();

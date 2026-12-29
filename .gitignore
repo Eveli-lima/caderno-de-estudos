@@ -1,0 +1,24 @@
+# Backups pessoais exportados pelo caderno de estudos
+backup-caderno-estudos-*.json
+*.bak
+
+# Segredos, chaves e variáveis de ambiente
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo

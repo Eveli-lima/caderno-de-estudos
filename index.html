@@ -1,0 +1,4468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caderno digital interativo de acompanhamento do Plano de Estudos Completo em Engenharia de Software (36 semanas).">
+  <title>Caderno de Estudos — Engenharia de Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta pastel acolhedora */
+      --pastel-pink: #FCE4EC;
+      --pastel-pink-strong: #F48FB1;
+      --pastel-pink-deep: #C24B76;
+
+      --pastel-lilac: #EDE7F6;
+      --pastel-lilac-strong: #B39DDB;
+      --pastel-lilac-deep: #68489C;
+
+      --pastel-mint: #E0F2F1;
+      --pastel-mint-strong: #80CBC4;
+      --pastel-mint-deep: #247870;
+
+      --pastel-peach: #FFF3E0;
+      --pastel-peach-strong: #FFCC80;
+      --pastel-peach-deep: #A65E1E;
+
+      /* Superfícies */
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --surface-card-solid: #FFFFFF;
+      --surface-soft: #FAF7FC;
+      --surface-note: #FFFDFB;
+      --border-soft: rgba(154, 126, 184, 0.22);
+      --border-strong: rgba(154, 126, 184, 0.38);
+
+      /* Tipografia escura de alto contraste */
+      --ink-primary: #3D2C4E;
+      --ink-secondary: #5B486E;
+      --ink-muted: #6F5D82;
+
+      /* Formas e sombras */
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 10px 30px rgba(84, 58, 114, 0.08), 0 2px 8px rgba(84, 58, 114, 0.04);
+      --shadow-soft: 0 4px 14px rgba(84, 58, 114, 0.07);
+      --shadow-hover: 0 12px 28px rgba(84, 58, 114, 0.12);
+
+      --font-heading: 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      background-color: var(--pastel-lilac);
+      background-image:
+        radial-gradient(rgba(128, 97, 160, 0.14) 1px, transparent 1px),
+        linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-lilac) 36%, var(--pastel-mint) 70%, var(--pastel-peach) 100%);
+      background-size: 22px 22px, 100% 100%;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      margin: 0;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-body);
+      color: var(--ink-primary);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--pastel-lilac-deep);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Container Principal */
+    .app-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Cabeçalho estilo capa de caderno */
+    .hero-card {
+      position: relative;
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 26px 28px 24px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--pastel-pink-strong), var(--pastel-lilac-strong), var(--pastel-mint-strong), var(--pastel-peach-strong));
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      max-width: 720px;
+    }
+
+    .notebook-badge {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-lilac));
+      border: 1.5px solid rgba(179, 157, 219, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--pastel-lilac-deep);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pastel-lilac-deep);
+      background: var(--pastel-lilac);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .meta-chip.pink { background: var(--pastel-pink); }
+    .meta-chip.lilac { background: var(--pastel-lilac); }
+    .meta-chip.mint { background: var(--pastel-mint); }
+    .meta-chip.peach { background: var(--pastel-peach); }
+
+    /* Barra de Progresso Geral */
+    .overall-progress {
+      background: linear-gradient(135deg, rgba(252, 228, 236, 0.45), rgba(237, 231, 246, 0.45), rgba(224, 242, 241, 0.45));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-label-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .progress-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .progress-counts {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      font-weight: 700;
+    }
+
+    .progress-percent-badge {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(84, 58, 114, 0.06);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #F48FB1 0%, #B39DDB 38%, #80CBC4 72%, #FFCC80 100%);
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 60%);
+    }
+
+    .progress-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .module-mini-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    .module-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .module-dot.basic { background: var(--pastel-pink-strong); }
+    .module-dot.advanced { background: var(--pastel-lilac-strong); }
+    .module-dot.english { background: var(--pastel-mint-strong); }
+
+    .save-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--pastel-mint-deep);
+      background: rgba(224, 242, 241, 0.85);
+      border: 1px solid rgba(128, 203, 196, 0.45);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Layout Principal (2 colunas) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 20px;
+    }
+
+    /* Cards genéricos */
+    .card {
+      background: var(--surface-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    /* Navegação por Abas (Tabs) */
+    .module-tabs-card {
+      padding: 8px;
+      border-radius: var(--radius-lg);
+    }
+
+    .module-tabs-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .module-tab-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .module-tab-btn:hover:not(.is-active) {
+      background: rgba(237, 231, 246, 0.5);
+      color: var(--ink-primary);
+    }
+
+    .module-tab-btn.is-active {
+      color: var(--ink-primary);
+      border-color: rgba(179, 157, 219, 0.55);
+      box-shadow: 0 6px 18px rgba(84, 58, 114, 0.11);
+      transform: translateY(-1px);
+    }
+
+    .module-tab-btn[data-tab-id="dev"].is-active {
+      background: linear-gradient(135deg, rgba(252, 228, 236, 0.96), rgba(237, 231, 246, 0.96));
+    }
+
+    .module-tab-btn[data-tab-id="english"].is-active {
+      background: linear-gradient(135deg, rgba(224, 242, 241, 0.96), rgba(252, 228, 236, 0.9));
+      border-color: rgba(128, 203, 196, 0.65);
+    }
+
+    .module-tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .module-tab-dot.dev {
+      background: linear-gradient(135deg, var(--pastel-pink-strong), var(--pastel-lilac-strong));
+    }
+
+    .module-tab-dot.english {
+      background: linear-gradient(135deg, var(--pastel-mint-strong), var(--pastel-pink-strong));
+    }
+
+    .module-tab-badge {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+    }
+
+    /* Busca e Filtros */
+    .controls-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-filter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      height: 44px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      font-weight: 600;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .text-input {
+      padding: 0 38px 0 40px;
+    }
+
+    .select-input {
+      padding: 0 38px 0 14px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2368489C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--pastel-lilac-strong);
+      box-shadow: 0 0 0 4px rgba(179, 157, 219, 0.22);
+    }
+
+    .text-input::placeholder {
+      color: #87759A;
+      font-weight: 500;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: var(--pastel-pink);
+      color: var(--pastel-pink-deep);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .clear-search-btn:hover {
+      background: var(--pastel-pink-strong);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .clear-search-btn[hidden] {
+      display: none;
+    }
+
+    .filter-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(237, 231, 246, 0.55);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+    }
+
+    .status-pill-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .status-pill-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .status-pill-btn.is-active {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(84, 58, 114, 0.12);
+    }
+
+    .controls-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .results-counter {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .ghost-btn:hover {
+      background: var(--pastel-lilac);
+      border-color: var(--pastel-lilac-strong);
+      transform: translateY(-1px);
+    }
+
+    /* Divisor de Módulo */
+    .module-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 10px rgba(84, 58, 114, 0.04);
+    }
+
+    .module-banner.module-basic {
+      background: linear-gradient(90deg, rgba(252, 228, 236, 0.92), rgba(255, 243, 224, 0.82));
+    }
+
+    .module-banner.module-advanced {
+      background: linear-gradient(90deg, rgba(237, 231, 246, 0.94), rgba(224, 242, 241, 0.86));
+    }
+
+    .module-banner.module-english {
+      background: linear-gradient(90deg, rgba(224, 242, 241, 0.95), rgba(252, 228, 236, 0.86));
+    }
+
+    .module-banner[hidden] {
+      display: none;
+    }
+
+    /* Accordion das Fases */
+    .phases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .phase-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .phase-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .phase-card[hidden] {
+      display: none;
+    }
+
+    .phase-card.theme-pink { --phase-bg: var(--pastel-pink); --phase-accent: var(--pastel-pink-strong); --phase-deep: var(--pastel-pink-deep); }
+    .phase-card.theme-lilac { --phase-bg: var(--pastel-lilac); --phase-accent: var(--pastel-lilac-strong); --phase-deep: var(--pastel-lilac-deep); }
+    .phase-card.theme-mint { --phase-bg: var(--pastel-mint); --phase-accent: var(--pastel-mint-strong); --phase-deep: var(--pastel-mint-deep); }
+    .phase-card.theme-peach { --phase-bg: var(--pastel-peach); --phase-accent: var(--pastel-peach-strong); --phase-deep: var(--pastel-peach-deep); }
+
+    .phase-header-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 18px 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background var(--transition-fast);
+    }
+
+    .phase-header-btn:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .phase-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .phase-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .phase-number-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--phase-bg);
+      color: var(--phase-deep);
+      border: 1.5px solid var(--phase-accent);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .phase-headings {
+      min-width: 0;
+    }
+
+    .phase-weeks-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .phase-weeks-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--phase-bg);
+      color: var(--phase-deep);
+    }
+
+    .phase-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .phase-right-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .phase-counter-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .phase-chevron {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--phase-bg);
+      color: var(--phase-deep);
+      display: grid;
+      place-items: center;
+      transition: transform var(--transition-smooth);
+    }
+
+    .phase-card.is-open .phase-chevron {
+      transform: rotate(180deg);
+    }
+
+    .phase-objective {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .phase-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .phase-progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(237, 231, 246, 0.7);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .phase-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--phase-accent);
+      border-radius: var(--radius-pill);
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phase-percent-text {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--phase-deep);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Corpo expansível do accordion */
+    .phase-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--transition-smooth);
+    }
+
+    .phase-card.is-open .phase-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .phase-collapse-inner {
+      overflow: hidden;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* Item de Tarefa */
+    .task-item {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .task-item:hover {
+      border-color: var(--phase-accent, var(--pastel-lilac-strong));
+    }
+
+    .task-item.is-done {
+      background: rgba(250, 248, 253, 0.76);
+      border-color: rgba(128, 203, 196, 0.45);
+    }
+
+    .task-item[hidden] {
+      display: none;
+    }
+
+    .task-main-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Checkbox fofo customizado */
+    .task-checkbox-wrap {
+      position: relative;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .task-checkbox-input {
+      position: absolute;
+      opacity: 0;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .task-checkbox-visual {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--phase-accent, var(--pastel-lilac-strong));
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .task-checkbox-input:focus-visible + .task-checkbox-visual {
+      outline: 3px solid var(--pastel-lilac-deep);
+      outline-offset: 2px;
+    }
+
+    .task-checkbox-input:checked + .task-checkbox-visual {
+      background: linear-gradient(135deg, var(--pastel-mint-strong), var(--pastel-lilac-strong));
+      border-color: transparent;
+      transform: scale(1.04);
+    }
+
+    .task-checkbox-visual svg {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .task-checkbox-input:checked + .task-checkbox-visual svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .task-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.01em;
+    }
+
+    .task-tag.tag-study {
+      background: var(--pastel-lilac);
+      color: var(--pastel-lilac-deep);
+    }
+
+    .task-tag.tag-project {
+      background: var(--pastel-mint);
+      color: var(--pastel-mint-deep);
+    }
+
+    .task-tag.tag-milestone {
+      background: var(--pastel-peach);
+      color: var(--pastel-peach-deep);
+    }
+
+    .task-tag.tag-period {
+      background: var(--pastel-pink);
+      color: var(--pastel-pink-deep);
+    }
+
+    .task-tag.tag-note-match {
+      background: #FFF3E0;
+      color: #8D4B11;
+      border: 1px solid #FFCC80;
+    }
+
+    .task-tag[hidden] {
+      display: none;
+    }
+
+    .task-title-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+      line-height: 1.38;
+      margin-bottom: 3px;
+    }
+
+    .task-item.is-done .task-title-label {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.8px;
+      text-decoration-color: rgba(104, 72, 156, 0.45);
+      color: var(--ink-muted);
+    }
+
+    .task-detail {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .task-item.is-done .task-detail {
+      color: var(--ink-muted);
+    }
+
+    /* Barra de ações rápidas da Fase (irmã do botão do accordion) */
+    .phase-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 20px 14px;
+      gap: 10px;
+    }
+
+    /* Botão Ver / Editar Notas (Fase e Tarefa) */
+    .note-toggle-btn {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .note-toggle-btn:hover {
+      background: var(--pastel-peach);
+      border-color: var(--pastel-peach-strong);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .note-toggle-btn.has-note {
+      background: var(--pastel-peach);
+      border-color: var(--pastel-peach-strong);
+      color: var(--pastel-peach-deep);
+    }
+
+    .note-indicator-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pastel-pink-deep);
+      display: none;
+    }
+
+    .note-toggle-btn.has-note .note-indicator-dot {
+      display: inline-block;
+    }
+
+    /* Modal Ampliado de Anotações */
+    .notes-modal-card {
+      width: 80%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 24px 64px rgba(61, 44, 78, 0.28);
+      padding: 24px 26px;
+      overflow-y: auto;
+      animation: slideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .notes-modal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pastel-pink-strong), var(--pastel-lilac-strong), var(--pastel-mint-strong), var(--pastel-peach-strong));
+    }
+
+    .notes-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notes-modal-heading-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .notes-modal-badge {
+      flex-shrink: 0;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-lilac));
+      border: 1.5px solid rgba(179, 157, 219, 0.5);
+      color: var(--pastel-lilac-deep);
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .notes-modal-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--pastel-lilac);
+      color: var(--pastel-lilac-deep);
+      margin-bottom: 4px;
+    }
+
+    .notes-modal-title {
+      font-size: 1.22rem;
+      line-height: 1.28;
+    }
+
+    .modal-close-x {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-soft);
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .modal-close-x:hover {
+      background: var(--pastel-pink);
+      color: var(--pastel-pink-deep);
+    }
+
+    .notes-modal-task-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .notes-modal-task-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+    }
+
+    .notes-modal-textarea {
+      width: 100%;
+      min-height: 300px;
+      height: 40vh;
+      max-height: 55vh;
+      resize: vertical;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--surface-note);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(179, 157, 219, 0.16) 27px,
+        rgba(179, 157, 219, 0.16) 28px
+      );
+      line-height: 28px;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .notes-modal-textarea:focus {
+      outline: none;
+      border-color: var(--pastel-pink-strong);
+      box-shadow: 0 0 0 4px rgba(244, 143, 177, 0.22);
+    }
+
+    .notes-modal-textarea::placeholder {
+      color: #8C7B9E;
+    }
+
+    .notes-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .notes-modal-status {
+      color: var(--pastel-mint-deep);
+    }
+
+    .notes-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    /* Estado vazio */
+    .empty-state {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed var(--border-strong);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: var(--pastel-pink);
+      color: var(--pastel-pink-deep);
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-state h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Pomodoro */
+    .pomodoro-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(252, 228, 236, 0.42));
+    }
+
+    .cycle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pastel-peach);
+      color: var(--pastel-peach-deep);
+      font-size: 0.79rem;
+      font-weight: 800;
+    }
+
+    .pomo-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(237, 231, 246, 0.65);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pomo-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .pomo-mode-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .pomo-mode-btn.is-active {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(84, 58, 114, 0.12);
+    }
+
+    .pomo-dial-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 6px auto 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pomo-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .pomo-ring-bg {
+      fill: rgba(255, 255, 255, 0.8);
+      stroke: rgba(179, 157, 219, 0.25);
+      stroke-width: 9;
+    }
+
+    .pomo-ring-progress {
+      fill: none;
+      stroke: var(--pastel-pink-strong);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 250ms linear, stroke var(--transition-smooth);
+    }
+
+    .pomo-dial-text {
+      position: relative;
+      text-align: center;
+    }
+
+    .pomo-time {
+      font-family: var(--font-heading);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pomo-mode-caption {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .pomo-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(84, 58, 114, 0.12);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F48FB1, #B39DDB);
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(61, 44, 78, 0.25);
+    }
+
+    .btn-soft-lilac {
+      background: var(--pastel-lilac);
+      border-color: rgba(179, 157, 219, 0.55);
+      color: var(--pastel-lilac-deep);
+    }
+
+    .btn-soft-mint {
+      background: var(--pastel-mint);
+      border-color: rgba(128, 203, 196, 0.55);
+      color: var(--pastel-mint-deep);
+    }
+
+    .btn-soft-peach {
+      background: var(--pastel-peach);
+      border-color: rgba(255, 204, 128, 0.65);
+      color: var(--pastel-peach-deep);
+    }
+
+    .btn-soft-danger {
+      background: #FDECEF;
+      border-color: rgba(229, 115, 146, 0.45);
+      color: #A12D53;
+    }
+
+    .btn-danger-solid {
+      background: #C94A73;
+      color: #FFFFFF;
+    }
+
+    .pomo-sound-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .mini-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--pastel-lilac-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background var(--transition-fast);
+    }
+
+    .mini-link-btn:hover {
+      background: var(--pastel-lilac);
+    }
+
+    /* Backup Card */
+    .backup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .backup-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 10px 14px;
+    }
+
+    .backup-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Guia de Hábitos e Referências */
+    .guide-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+    }
+
+    .guide-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      text-align: left;
+    }
+
+    .guide-trigger:hover {
+      background: rgba(237, 231, 246, 0.45);
+    }
+
+    .guide-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--transition-smooth);
+    }
+
+    .guide-item.is-open .guide-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .guide-chevron {
+      transition: transform var(--transition-smooth);
+      color: var(--pastel-lilac-deep);
+    }
+
+    .guide-item.is-open .guide-chevron {
+      transform: rotate(180deg);
+    }
+
+    .guide-collapse-inner {
+      overflow: hidden;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding: 0 14px 12px 28px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Rodapé */
+    .app-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* Modal de Confirmação */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 44, 78, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 60px rgba(61, 44, 78, 0.24);
+      padding: 24px;
+      animation: slideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #FDECEF;
+      color: #A12D53;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-description {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toasts */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1100;
+      max-width: min(360px, calc(100vw - 40px));
+    }
+
+    .toast {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border-radius: 16px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(61, 44, 78, 0.16);
+      font-size: 0.87rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.toast-success { border-left: 5px solid var(--pastel-mint-strong); }
+    .toast.toast-info { border-left: 5px solid var(--pastel-lilac-strong); }
+    .toast.toast-error { border-left: 5px solid #E57392; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .guide-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 16px 14px 36px;
+      }
+
+      .hero-card {
+        padding: 20px 18px;
+      }
+
+      .search-filter-row {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .task-main-row {
+        flex-wrap: wrap;
+      }
+
+      .task-main-row .note-toggle-btn {
+        margin-left: 36px;
+      }
+
+      .phase-header-top {
+        align-items: flex-start;
+      }
+
+      .module-tab-btn {
+        padding: 10px 10px;
+        font-size: 0.92rem;
+        gap: 6px;
+      }
+
+      .notes-modal-card {
+        width: 94%;
+        padding: 18px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho e Barra de Progresso Geral -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div class="brand-group">
+          <div class="notebook-badge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M9 7h7"></path>
+              <path d="M9 11h5"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-kicker">Caderno Digital de Estudos</span>
+            <h1 class="hero-title">Plano de Estudos Completo: Engenharia de Software &amp; Inglês</h1>
+            <p class="hero-subtitle">Trilha Completa de Engenharia de Software (36 semanas) + Módulo de Estudos de Inglês (12 semanas) • Linguagem base sugerida: Python.</p>
+          </div>
+        </div>
+        <div class="meta-chips" aria-label="Resumo da trilha">
+          <span class="meta-chip pink">11 Fases</span>
+          <span class="meta-chip lilac">Dev + Inglês</span>
+          <span class="meta-chip mint">1h30–2h/dia</span>
+          <span class="meta-chip peach">Regra 30/70</span>
+        </div>
+      </div>
+
+      <section class="overall-progress" aria-label="Progresso geral da trilha">
+        <div class="progress-header">
+          <div class="progress-label-wrap">
+            <h2 class="progress-title">Progresso Geral da Jornada</h2>
+            <span id="overall-count-text" class="progress-counts">0 de 0 tarefas concluídas</span>
+          </div>
+          <span id="overall-percent-badge" class="progress-percent-badge" aria-live="polite">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="overall-progressbar" aria-label="Porcentagem total concluída" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="overall-progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="progress-footer">
+          <div class="module-mini-stats">
+            <span class="module-pill">
+              <span class="module-dot basic" aria-hidden="true"></span>
+              <span id="mod1-progress-text">Módulo I (Básico): 0/0</span>
+            </span>
+            <span class="module-pill">
+              <span class="module-dot advanced" aria-hidden="true"></span>
+              <span id="mod2-progress-text">Módulo II (Avançado): 0/0</span>
+            </span>
+            <span class="module-pill">
+              <span class="module-dot english" aria-hidden="true"></span>
+              <span id="mod-english-progress-text">Estudos de Inglês: 0/0</span>
+            </span>
+          </div>
+          <span id="last-saved-indicator" class="save-status-pill" aria-live="polite">Pronto para começar</span>
+        </div>
+      </section>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- Coluna Principal: Abas de Módulos, Busca, Filtros e Checklist por Fase -->
+      <main class="main-content" aria-label="Acompanhamento de fases e tarefas">
+        <!-- Navegação por Abas -->
+        <nav class="card module-tabs-card" aria-label="Alternar entre módulos de estudo">
+          <div class="module-tabs-list" role="tablist" aria-label="Módulos de estudo">
+            <button
+              id="tab-dev"
+              type="button"
+              class="module-tab-btn is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="phases-container"
+              data-tab-id="dev"
+              aria-label="Abrir aba de Desenvolvimento"
+            >
+              <span class="module-tab-dot dev" aria-hidden="true"></span>
+              <span>Desenvolvimento</span>
+              <span id="tab-dev-badge" class="module-tab-badge">0/0</span>
+            </button>
+            <button
+              id="tab-english"
+              type="button"
+              class="module-tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="phases-container"
+              data-tab-id="english"
+              aria-label="Abrir aba de Inglês"
+            >
+              <span class="module-tab-dot english" aria-hidden="true"></span>
+              <span>Inglês</span>
+              <span id="tab-english-badge" class="module-tab-badge">0/0</span>
+            </button>
+          </div>
+        </nav>
+
+        <section class="card controls-card" aria-label="Busca e filtros">
+          <div class="search-filter-row">
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <label for="search-input" class="sr-only">Buscar por título da tarefa ou texto das anotações</label>
+              <input
+                id="search-input"
+                class="text-input"
+                type="search"
+                placeholder="Buscar por tarefa, tema ou suas anotações..."
+                aria-label="Buscar por título da tarefa ou texto das anotações"
+                autocomplete="off"
+              >
+              <button id="clear-search-btn" type="button" class="clear-search-btn" aria-label="Limpar busca" hidden>&times;</button>
+            </div>
+
+            <div class="input-wrap">
+              <label for="phase-filter" class="sr-only">Filtrar por fase ou módulo</label>
+              <select id="phase-filter" class="select-input" aria-label="Filtrar por fase ou módulo">
+                <option value="all">Todas as fases e módulos</option>
+                <option value="mod-1">Módulo I — Nível Básico (Fases 1 a 4)</option>
+                <option value="mod-2">Módulo II — Nível Avançado (Fases 5 a 8)</option>
+                <option value="mod-english">Estudos de Inglês (Fases 1 a 3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bottom-row">
+            <div class="status-pills" role="group" aria-label="Filtrar tarefas por status">
+              <button type="button" class="status-pill-btn is-active" data-status-filter="all" aria-pressed="true" aria-label="Mostrar todas as tarefas">Todas</button>
+              <button type="button" class="status-pill-btn" data-status-filter="pending" aria-pressed="false" aria-label="Mostrar apenas tarefas pendentes">Pendentes</button>
+              <button type="button" class="status-pill-btn" data-status-filter="completed" aria-pressed="false" aria-label="Mostrar apenas tarefas concluídas">Concluídas</button>
+            </div>
+
+            <div class="controls-actions">
+              <span id="visible-results-counter" class="results-counter" aria-live="polite"></span>
+              <button id="expand-all-btn" type="button" class="ghost-btn" aria-label="Expandir todas as fases">Expandir tudo</button>
+              <button id="collapse-all-btn" type="button" class="ghost-btn" aria-label="Recolher todas as fases">Recolher tudo</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="phases-container" class="phases-list" role="tabpanel" aria-labelledby="tab-dev"></section>
+
+        <section id="empty-state" class="empty-state" hidden aria-live="polite">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3>Nenhuma tarefa encontrada com esses filtros</h3>
+          <p>Tente ajustar a palavra-chave da busca, trocar o módulo ou voltar para todas as tarefas.</p>
+          <button id="reset-filters-btn" type="button" class="btn btn-soft-lilac" aria-label="Limpar busca e filtros">Limpar filtros</button>
+        </section>
+      </main>
+
+      <!-- Barra Lateral: Pomodoro, Backup e Guia de Estudos -->
+      <aside class="sidebar" aria-label="Ferramentas de produtividade e backup">
+        <!-- Temporizador Pomodoro -->
+        <section class="card pomodoro-card" aria-label="Temporizador Pomodoro">
+          <div class="card-title-row">
+            <h2 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2"></path>
+                <path d="M9 2h6"></path>
+                <path d="M12 2v3"></path>
+              </svg>
+              <span>Pomodoro</span>
+            </h2>
+            <span id="pomo-cycles-badge" class="cycle-pill" aria-live="polite">0 ciclos</span>
+          </div>
+
+          <div class="pomo-modes" role="tablist" aria-label="Modos do temporizador Pomodoro">
+            <button type="button" class="pomo-mode-btn is-active" role="tab" aria-selected="true" data-pomo-mode="focus" aria-label="Modo Foco de 25 minutos">Foco 25m</button>
+            <button type="button" class="pomo-mode-btn" role="tab" aria-selected="false" data-pomo-mode="short" aria-label="Modo Pausa Curta de 5 minutos">Curta 5m</button>
+            <button type="button" class="pomo-mode-btn" role="tab" aria-selected="false" data-pomo-mode="long" aria-label="Modo Pausa Longa de 15 minutos">Longa 15m</button>
+          </div>
+
+          <div class="pomo-dial-wrap">
+            <svg class="pomo-svg" width="176" height="176" viewBox="0 0 176 176" aria-hidden="true">
+              <circle class="pomo-ring-bg" cx="88" cy="88" r="76"></circle>
+              <circle id="pomo-ring-progress" class="pomo-ring-progress" cx="88" cy="88" r="76"></circle>
+            </svg>
+            <div class="pomo-dial-text">
+              <div id="pomo-time-display" class="pomo-time" aria-live="off">25:00</div>
+              <div id="pomo-mode-caption" class="pomo-mode-caption">Hora de Foco</div>
+            </div>
+          </div>
+
+          <div class="pomo-controls">
+            <button id="pomo-start-btn" type="button" class="btn btn-primary" aria-label="Iniciar temporizador Pomodoro">Iniciar</button>
+            <button id="pomo-pause-btn" type="button" class="btn btn-soft-lilac" aria-label="Pausar temporizador Pomodoro" disabled>Pausar</button>
+            <button id="pomo-reset-btn" type="button" class="btn btn-soft-peach" aria-label="Resetar temporizador Pomodoro">Resetar</button>
+          </div>
+
+          <div class="pomo-sound-row">
+            <button id="pomo-mute-btn" type="button" class="mini-link-btn" aria-label="Alternar alerta sonoro do Pomodoro" aria-pressed="false">
+              <span id="pomo-sound-label">Som suave: Ligado</span>
+            </button>
+            <button id="pomo-test-sound-btn" type="button" class="mini-link-btn" aria-label="Testar alerta sonoro suave">Testar som</button>
+          </div>
+        </section>
+
+        <!-- Persistência e Backup -->
+        <section class="card backup-card" aria-label="Persistência e backup">
+          <div class="card-title-row">
+            <h2 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>Backup &amp; Dados</span>
+            </h2>
+          </div>
+
+          <div class="backup-actions">
+            <button id="export-btn" type="button" class="btn btn-soft-mint backup-btn" aria-label="Exportar backup em formato JSON">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Exportar Backup (.json)</span>
+            </button>
+
+            <button id="import-btn" type="button" class="btn btn-soft-lilac backup-btn" aria-label="Importar backup em formato JSON">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Importar Backup (.json)</span>
+            </button>
+            <input id="import-file-input" type="file" accept=".json,application/json" class="sr-only" aria-label="Selecionar arquivo JSON de backup">
+
+            <button id="clear-progress-btn" type="button" class="btn btn-soft-danger backup-btn" aria-label="Limpar todo o progresso salvo">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              <span>Limpar Progresso</span>
+            </button>
+          </div>
+
+          <p class="backup-hint">
+            Seu progresso e anotações são salvos automaticamente no navegador. Exporte um backup periodicamente para guardar com segurança.
+          </p>
+        </section>
+
+        <!-- Guia de Hábitos e Referências (Página 6 do Plano) -->
+        <section class="card guide-card" aria-label="Hábitos de estudo e referências recomendadas">
+          <div class="card-title-row">
+            <h2 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Guia &amp; Referências</span>
+            </h2>
+          </div>
+          <div id="guide-container" class="guide-accordion-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="app-footer">
+      Princípio central da trilha: <strong>Regra 30/70</strong> — dedique no máximo 30% do tempo à teoria e 70% escrevendo, depurando, testando e publicando código real.
+    </footer>
+  </div>
+
+  <!-- Modal Ampliado de Anotações -->
+  <div id="notes-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="notes-modal-title" hidden>
+    <div class="notes-modal-card">
+      <div class="notes-modal-header">
+        <div class="notes-modal-heading-group">
+          <span id="notes-modal-phase-badge" class="notes-modal-badge" aria-hidden="true">F1</span>
+          <div>
+            <span id="notes-modal-phase-weeks" class="notes-modal-kicker">Semanas 1–3</span>
+            <h2 id="notes-modal-title" class="notes-modal-title">Fase 1: Fundamentos e Lógica de Programação</h2>
+          </div>
+        </div>
+        <button id="notes-modal-x-btn" type="button" class="modal-close-x" aria-label="Fechar modal de anotações">&times;</button>
+      </div>
+
+      <div class="notes-modal-task-row">
+        <label for="notes-modal-task-select" class="notes-modal-task-label">Tarefa desta fase</label>
+        <select id="notes-modal-task-select" class="select-input" aria-label="Selecionar tarefa da fase para ver ou editar anotações"></select>
+      </div>
+
+      <div>
+        <label for="notes-modal-textarea" class="sr-only">Texto das anotações de estudo</label>
+        <textarea
+          id="notes-modal-textarea"
+          class="notes-modal-textarea"
+          maxlength="20000"
+          placeholder="Escreva aqui seus resumos, exemplos de código, vocabulário, links úteis ou dúvidas com bastante espaço e conforto..."
+          aria-label="Campo ampliado de anotações de estudo"
+        ></textarea>
+      </div>
+
+      <div class="notes-modal-meta">
+        <span id="notes-modal-char-count">0 / 20.000 caracteres</span>
+        <span id="notes-modal-status" class="notes-modal-status" aria-live="polite">Salvamento automático</span>
+      </div>
+
+      <div class="notes-modal-footer">
+        <button id="notes-modal-close-btn" type="button" class="btn btn-soft-lilac" aria-label="Fechar anotações">Fechar</button>
+        <button id="notes-modal-save-btn" type="button" class="btn btn-primary" aria-label="Salvar anotações">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação para Limpar Progresso -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc" hidden>
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <h2 id="reset-modal-title" class="modal-title">Limpar todo o progresso?</h2>
+      <p id="reset-modal-desc" class="modal-description">
+        Esta ação vai desmarcar todas as tarefas concluídas, apagar todas as anotações escritas e zerar o contador de ciclos Pomodoro. Se quiser guardar seus dados antes, exporte um backup em JSON.
+      </p>
+      <div class="modal-actions">
+        <button id="cancel-reset-btn" type="button" class="btn btn-soft-lilac" aria-label="Cancelar limpeza de progresso">Cancelar</button>
+        <button id="confirm-reset-btn" type="button" class="btn btn-danger-solid" aria-label="Confirmar e limpar todo o progresso">Sim, limpar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Região de Notificações (Toasts) -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+       * 1. CONSTANTES E DADOS DO PLANO DE ESTUDOS (plano_de_estudos_completo.pdf)
+       * ===================================================================== */
+      const STORAGE_KEY = 'caderno_estudos_eng_software_v1';
+      const BACKUP_APP_ID = 'caderno-estudos-eng-software';
+      const BACKUP_SCHEMA_VERSION = 1;
+      const MAX_NOTE_LENGTH = 20000;
+      const NOTE_DEBOUNCE_MS = 300;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      const TABS = [
+        { id: 'dev', label: 'Desenvolvimento', moduleIds: ['mod-1', 'mod-2'], defaultPhaseId: 'phase-1' },
+        { id: 'english', label: 'Inglês', moduleIds: ['mod-english'], defaultPhaseId: 'phase-en-1' }
+      ];
+
+      const TAB_BY_ID = new Map(TABS.map((t) => [t.id, t]));
+
+      const MODULES = [
+        {
+          id: 'mod-1',
+          shortTitle: 'Módulo I (Básico)',
+          bannerTitle: 'Módulo I — Nível Básico: Fundamentos, Lógica e Base Sólida (Semanas 1–16)',
+          className: 'module-basic'
+        },
+        {
+          id: 'mod-2',
+          shortTitle: 'Módulo II (Avançado)',
+          bannerTitle: 'Módulo II — Nível Avançado: Bancos em Produção, Arquitetura, CI/CD e Nuvem (Semanas 17–36)',
+          className: 'module-advanced'
+        },
+        {
+          id: 'mod-english',
+          shortTitle: 'Estudos de Inglês',
+          bannerTitle: 'Estudos de Inglês — Base, Conversação e Imersão Prática (Semanas 1–12)',
+          className: 'module-english'
+        }
+      ];
+
+      const STUDY_PLAN = [
+        {
+          id: 'phase-1',
+          number: 1,
+          moduleId: 'mod-1',
+          theme: 'pink',
+          weeks: 'Semanas 1–3',
+          title: 'Fundamentos e Lógica de Programação',
+          objective: 'Aprender a quebrar um problema grande em passos pequenos e traduzi-los em código estruturado.',
+          tasks: [
+            {
+              id: 'f1-t1',
+              period: 'Semana 1',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Base e Variáveis',
+              detail: 'Algoritmos, entrada/processamento/saída (input e print), tipos de dados (int, float, str, bool) e operadores aritméticos, relacionais (==, !=, >, <) e lógicos (and, or, not).'
+            },
+            {
+              id: 'f1-t2',
+              period: 'Semana 2',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Tomada de Decisão',
+              detail: 'Estruturas condicionais (if, elif, else), condicionais aninhadas, tabela-verdade e validação de entradas do usuário.'
+            },
+            {
+              id: 'f1-t3',
+              period: 'Semana 3',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Laços de Repetição e 30+ Exercícios de Lógica',
+              detail: 'Loops for e while, contadores, acumuladores, break e continue. Resolver no mínimo 30 exercícios de lógica pura (tabuada, números primos, média de notas, Fibonacci).'
+            },
+            {
+              id: 'f1-t4',
+              period: 'Projeto 1.1',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Conversor Universal / Calculadora de IMC',
+              detail: 'Menu interativo no terminal que valida entradas inválidas e permite repetir cálculos sem encerrar o programa.'
+            },
+            {
+              id: 'f1-t5',
+              period: 'Projeto 1.2',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Jogo da Adivinhação',
+              detail: 'O computador sorteia um número secreto, fornece dicas ("maior" ou "menor"), contabiliza tentativas e oferece níveis de dificuldade.'
+            },
+            {
+              id: 'f1-t6',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 1',
+              detail: '30+ exercícios de lógica resolvidos e 2 programas interativos funcionando no terminal.'
+            }
+          ]
+        },
+        {
+          id: 'phase-2',
+          number: 2,
+          moduleId: 'mod-1',
+          theme: 'lilac',
+          weeks: 'Semanas 4–7',
+          title: 'Estruturas de Dados, Funções e Ferramentas',
+          objective: 'Escrever programas organizados, modulares, capazes de persistir dados em disco e versionados profissionalmente.',
+          tasks: [
+            {
+              id: 'f2-t1',
+              period: 'Semana 4',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Funções e Modularização',
+              detail: 'Definição de funções (def), parâmetros, retorno (return), escopo de variáveis e divisão do programa em múltiplos arquivos.'
+            },
+            {
+              id: 'f2-t2',
+              period: 'Semana 5',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Estruturas de Dados Nativas',
+              detail: 'Listas (list), tuplas (tuple), dicionários (dict), conjuntos (set) e manipulação de strings (fatiamento, split, join, f-strings).'
+            },
+            {
+              id: 'f2-t3',
+              period: 'Semana 6',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Arquivos e Tratamento de Erros',
+              detail: 'Leitura e escrita de arquivos .txt, .csv e .json; tratamento seguro de exceções com try, except e finally.'
+            },
+            {
+              id: 'f2-t4',
+              period: 'Semana 7',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Ambiente Profissional (Git e GitHub)',
+              detail: 'Terminal básico, VS Code, uso do debugger linha por linha e fluxo de Git (init, add, commit, push) com escrita de um bom README.md.'
+            },
+            {
+              id: 'f2-t5',
+              period: 'Projeto 2.1',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Gerenciador de Tarefas (To-Do CLI)',
+              detail: 'Adicionar, listar, concluir, filtrar e remover tarefas com persistência automática em arquivo .json e publicação no GitHub.'
+            },
+            {
+              id: 'f2-t6',
+              period: 'Projeto 2.2',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Controle de Despesas Pessoais',
+              detail: 'Registrar gastos por categoria em .csv e emitir resumo mensal (total gasto, média e maior categoria). Publicar no GitHub.'
+            },
+            {
+              id: 'f2-t7',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 2',
+              detail: 'Projetos com persistência em JSON/CSV publicados no GitHub com Git e README claro.'
+            }
+          ]
+        },
+        {
+          id: 'phase-3',
+          number: 3,
+          moduleId: 'mod-1',
+          theme: 'mint',
+          weeks: 'Semanas 8–11',
+          title: 'Organização de Código, POO e Consumo de APIs',
+          objective: 'Sair de scripts isolados e conectar seu software a serviços externos com código limpo e testado.',
+          tasks: [
+            {
+              id: 'f3-t1',
+              period: 'Semanas 8–9',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Programação Orientada a Objetos (POO)',
+              detail: 'Classes, objetos, atributos, métodos, construtor (__init__), encapsulamento, herança e composição com foco pragmático.'
+            },
+            {
+              id: 'f3-t2',
+              period: 'Semana 10',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Ecossistema e Consumo de APIs',
+              detail: 'Ambientes virtuais (venv), gerenciamento de dependências (pip), fundamentos HTTP (verbos GET/POST, status codes, JSON) usando requests ou httpx.'
+            },
+            {
+              id: 'f3-t3',
+              period: 'Semana 11',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Qualidade de Código e Primeiros Testes',
+              detail: 'Boas práticas de legibilidade (PEP 8, nomes claros, funções coesas) e introdução a testes unitários automatizados com pytest.'
+            },
+            {
+              id: 'f3-t4',
+              period: 'Projeto 3.1',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Monitor de Clima ou Cotações',
+              detail: 'Aplicação que consulta uma API pública (ex.: Open-Meteo, ViaCEP ou AwesomeAPI), trata falhas de rede/timeout e salva histórico local.'
+            },
+            {
+              id: 'f3-t5',
+              period: 'Projeto 3.2',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Sistema de Biblioteca ou Agenda (POO)',
+              detail: 'Modelagem das entidades (Livro, Usuario, Emprestimo) com regras de negócio reais e cobertura de testes unitários.'
+            },
+            {
+              id: 'f3-t6',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 3',
+              detail: 'Sistema em POO, consumo de API REST externa e testes automatizados com pytest.'
+            }
+          ]
+        },
+        {
+          id: 'phase-4',
+          number: 4,
+          moduleId: 'mod-1',
+          theme: 'peach',
+          weeks: 'Semanas 12–16',
+          title: 'Banco de Dados Relacional e Projeto Final Básico',
+          objective: 'Construir uma aplicação completa do zero, conectada a banco de dados, que demonstre autonomia técnica.',
+          tasks: [
+            {
+              id: 'f4-t1',
+              period: 'Semana 12',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'SQL Essencial e SQLite',
+              detail: 'Modelagem de tabelas, chaves primárias/estrangeiras e comandos fundamentais (CREATE, SELECT, INSERT, UPDATE, DELETE, WHERE, JOIN) integrados ao Python via SQLite.'
+            },
+            {
+              id: 'f4-t2',
+              period: 'Semana 13',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Escolha de Trilha Inicial (FastAPI/Flask ou Pandas + Streamlit)',
+              detail: 'Web/Backend (recomendado para seguir ao Módulo II): primeira API REST com FastAPI ou Flask. Alternativa Dados/Automação: relatórios e interfaces rápidas com Pandas + Streamlit.'
+            },
+            {
+              id: 'f4-t3',
+              period: 'Semanas 14–16',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Planejamento e Execução do Projeto Final Básico (Capstone)',
+              detail: 'Definir escopo enxuto (4–5 funcionalidades), modelar o banco, implementar com commits frequentes, adicionar testes e documentar no GitHub com instruções e capturas de tela.'
+            },
+            {
+              id: 'f4-t4',
+              period: 'Capstone I',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Entregar Projeto Final do Módulo I',
+              detail: 'Escolha entre: API de Finanças Pessoais (FastAPI + SQLite), Dashboard de Hábitos/Estudos (Streamlit + SQLite) ou Rastreador de Preços/Vagas via API pública.'
+            },
+            {
+              id: 'f4-t5',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 4',
+              detail: 'Aplicação completa com SQLite + FastAPI/Streamlit documentada no portfólio no GitHub.'
+            }
+          ]
+        },
+        {
+          id: 'phase-5',
+          number: 5,
+          moduleId: 'mod-2',
+          theme: 'pink',
+          weeks: 'Semanas 17–21',
+          title: 'Bancos de Dados em Profundidade',
+          objective: 'Dominar persistência relacional e cache para cenários de alto volume, baixa latência e acesso concorrente.',
+          tasks: [
+            {
+              id: 'f5-t1',
+              period: 'Semanas 17–18',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'PostgreSQL e Modelagem Avançada',
+              detail: 'Normalização (1FN–3FN) vs. desnormalização estratégica, tipos avançados (UUID, JSONB, TIMESTAMPTZ), constraints no banco e migrações versionadas sem downtime com Alembic (SQLAlchemy).'
+            },
+            {
+              id: 'f5-t2',
+              period: 'Semanas 19–20',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Performance, Índices e Concorrência',
+              detail: 'Leitura de planos de execução com EXPLAIN ANALYZE; índices B-Tree, compostos, parciais e GIN; transações ACID, níveis de isolamento, locks otimista/pessimista e prevenção de race conditions e deadlocks.'
+            },
+            {
+              id: 'f5-t3',
+              period: 'Semana 21',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Cache e NoSQL na Prática',
+              detail: 'Redis (padrão Cache-Aside, TTL, invalidação de cache e Rate Limiting distribuído) e critérios objetivos para escolher entre Relacional, Documentos (MongoDB) e Busca (OpenSearch).'
+            },
+            {
+              id: 'f5-t4',
+              period: 'Projeto 5',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Motor de E-commerce / Inventário de Alta Concorrência',
+              detail: 'API com PostgreSQL suportando reservas simultâneas sem venda duplicada (SELECT ... FOR UPDATE ou optimistic locking), paginação por cursor, cache de catálogo em Redis e relatório comparativo com EXPLAIN ANALYZE sobre 500 mil registros.'
+            },
+            {
+              id: 'f5-t5',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 5',
+              detail: 'PostgreSQL com migrações Alembic, análise EXPLAIN ANALYZE documentada e cache Redis.'
+            }
+          ]
+        },
+        {
+          id: 'phase-6',
+          number: 6,
+          moduleId: 'mod-2',
+          theme: 'lilac',
+          weeks: 'Semanas 22–26',
+          title: 'Arquitetura de Sistemas e Processamento Assíncrono',
+          objective: 'Projetar sistemas desacoplados, seguros e tolerantes a falhas que evoluem com baixo acoplamento.',
+          tasks: [
+            {
+              id: 'f6-t1',
+              period: 'Semanas 22–23',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Arquitetura Limpa e Design de Software',
+              detail: 'Princípios SOLID sem over-engineering, Arquitetura Hexagonal (Ports & Adapters) / Clean Architecture isolando o domínio de frameworks, Injeção de Dependências, padrão Repository e Unit of Work.'
+            },
+            {
+              id: 'f6-t2',
+              period: 'Semana 24',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'APIs Seguras e Resilientes',
+              detail: 'Autenticação e autorização com JWT (Access + Refresh Token), OAuth2, hash seguro (Argon2 / bcrypt), RBAC, chaves de idempotência, versionamento de API e proteção OWASP Top 10.'
+            },
+            {
+              id: 'f6-t3',
+              period: 'Semanas 25–26',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Arquitetura Orientada a Eventos e Resiliência',
+              detail: 'Comunicação síncrona (HTTP/gRPC) vs. assíncrona; Message Brokers (RabbitMQ, AWS SQS ou Redis Streams) + Workers (Celery/Dramatiq/TaskIQ); Retries com Exponential Backoff, Dead Letter Queue (DLQ), Circuit Breaker, timeouts e Transactional Outbox.'
+            },
+            {
+              id: 'f6-t4',
+              period: 'Projeto 6',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Sistema de Processamento de Pedidos / Pagamentos Orientado a Eventos',
+              detail: 'API recebe pedido com chave de idempotência, persiste no PostgreSQL e publica na fila; Worker separado simula 20% de falhas, faz retries automáticos, envia falhas persistentes para DLQ e dispara notificações assíncronas.'
+            },
+            {
+              id: 'f6-t5',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 6',
+              detail: 'Arquitetura Hexagonal, JWT/RBAC, filas com Worker, retries com backoff e DLQ.'
+            }
+          ]
+        },
+        {
+          id: 'phase-7',
+          number: 7,
+          moduleId: 'mod-2',
+          theme: 'mint',
+          weeks: 'Semanas 27–30',
+          title: 'Containers, Testes Avançados e Integração Contínua (CI/CD)',
+          objective: 'Automatizar validação, segurança, empacotamento e entrega contínua de cada alteração de código.',
+          tasks: [
+            {
+              id: 'f7-t1',
+              period: 'Semana 27',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Docker em Nível de Produção',
+              detail: 'Multi-stage builds para imagens leves, execução como usuário non-root, fixação de versões, .dockerignore e Docker Compose subindo toda a stack local (API + Worker + Postgres + Redis + Broker).'
+            },
+            {
+              id: 'f7-t2',
+              period: 'Semana 28',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Pirâmide de Testes e Qualidade Estática',
+              detail: 'Testes unitários de domínio, testes de integração reais com Testcontainers (PostgreSQL e filas reais), testes de carga/estresse com k6 ou Locust, além de análise estática e segurança (ruff, mypy, bandit, trivy).'
+            },
+            {
+              id: 'f7-t3',
+              period: 'Semanas 29–30',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Pipelines CI/CD com GitHub Actions',
+              detail: 'GitHub Flow / Trunk-Based Development; CI (lint -> tipagem -> testes -> build Docker -> scan); CD (Registry GHCR/ECR -> migrações -> Staging -> Produção); estratégias Rolling Update, Blue-Green, Canary e Feature Flags.'
+            },
+            {
+              id: 'f7-t4',
+              period: 'Projeto 7',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Containerização e Pipeline CI/CD Completo',
+              detail: 'Containerizar o sistema da Fase 6 com multi-stage build (< 150 MB), criar suíte de testes de integração reais, documentar teste de carga com k6 e configurar GitHub Actions bloqueando PRs com falhas e publicando versões semânticas (v1.0.0).'
+            },
+            {
+              id: 'f7-t5',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 7',
+              detail: 'Docker multi-stage (< 150 MB), Testcontainers, k6 e pipeline CI/CD rodando no GitHub Actions.'
+            }
+          ]
+        },
+        {
+          id: 'phase-8',
+          number: 8,
+          moduleId: 'mod-2',
+          theme: 'peach',
+          weeks: 'Semanas 31–36',
+          title: 'Deploy na Nuvem, IaC, Observabilidade e System Design',
+          objective: 'Operar a aplicação na nuvem com infraestrutura versionada em código, monitoramento em tempo real e arquitetura escalável.',
+          tasks: [
+            {
+              id: 'f8-t1',
+              period: 'Semanas 31–32',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Fundamentos de Cloud e Redes (AWS ou GCP)',
+              detail: 'VPC, Subnets públicas/privadas, Security Groups e IAM (menor privilégio); containers (AWS ECS Fargate ou Google Cloud Run), banco gerenciado (RDS / Cloud SQL com backups e Multi-AZ), S3/Cloud Storage, CDN + HTTPS/TLS e Secrets Manager.'
+            },
+            {
+              id: 'f8-t2',
+              period: 'Semana 33',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Infraestrutura como Código (IaC)',
+              detail: 'Terraform (ou OpenTofu) para provisionar rede, banco, fila e aplicação via Git (plan, apply, destroy e remote state) + configuração obrigatória de alertas de custo.'
+            },
+            {
+              id: 'f8-t3',
+              period: 'Semana 34',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'Observabilidade (Os 3 Pilares)',
+              detail: 'Logs estruturados em JSON com correlation_id; Métricas (latência p50/p95/p99, taxa de erro, saturação) com Prometheus + Grafana; Tracing distribuído com OpenTelemetry; endpoints /health e /ready e definição de SLIs/SLOs.'
+            },
+            {
+              id: 'f8-t4',
+              period: 'Semanas 35–36',
+              category: 'study',
+              categoryLabel: 'Estudo',
+              title: 'System Design e Fundamentos de Escalabilidade',
+              detail: 'Load Balancing, escalabilidade horizontal vs. vertical, réplicas de leitura, sharding, consistência eventual, Teorema CAP e noções práticas de Kubernetes (Pods, Deployments, Services, Ingress) para saber quando realmente adotá-lo.'
+            },
+            {
+              id: 'f8-t5',
+              period: 'Projeto Final',
+              category: 'project',
+              categoryLabel: 'Projeto Prático',
+              title: 'Plataforma SaaS Multi-tenant em Produção (Portfólio de Alto Impacto)',
+              detail: 'Ex.: encurtador de URLs com analytics em tempo real, gerenciador de webhooks ou cobrança por uso. Inclui: API + Worker + PostgreSQL + Redis + Fila em Arquitetura Hexagonal, CI/CD, Terraform na AWS/GCP com domínio e HTTPS, Grafana, C4 Model, /docs/adr e Postmortem de queda do Redis.'
+            },
+            {
+              id: 'f8-t6',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 8',
+              detail: 'Deploy em nuvem via Terraform, Grafana + OpenTelemetry, ADRs e Postmortem publicados.'
+            }
+          ]
+        },
+        {
+          id: 'phase-en-1',
+          number: 1,
+          badgeText: 'EN1',
+          moduleId: 'mod-english',
+          theme: 'mint',
+          weeks: 'Semanas 1–4',
+          title: 'Base Gramatical e Vocabulário Essencial',
+          objective: 'Construir uma base sólida de estruturas gramaticais, vocabulário frequente e pronúncia clara para comunicação diária.',
+          tasks: [
+            {
+              id: 'en1-t1',
+              period: 'Semanas 1–2',
+              category: 'study',
+              categoryLabel: 'Gramática',
+              title: 'Estudar tempos verbais base (Present Simple, Past Simple, Future)',
+              detail: 'Dominar formas afirmativas, negativas e interrogativas, verbos regulares e irregulares mais usados e expressões de tempo no dia a dia.'
+            },
+            {
+              id: 'en1-t2',
+              period: 'Semanas 1–4',
+              category: 'study',
+              categoryLabel: 'Vocabulário',
+              title: 'Construir vocabulário diário: 50 palavras/fórmulas',
+              detail: 'Criar flashcards (ex.: Anki ou caderno) com 50 palavras e expressões de alta frequência sempre acompanhadas de frases curtas em contexto real.'
+            },
+            {
+              id: 'en1-t3',
+              period: 'Semanas 3–4',
+              category: 'project',
+              categoryLabel: 'Prática',
+              title: 'Praticar pronúncia com repetição guiada',
+              detail: 'Aplicar a técnica de shadowing ouvindo áudios curtos de falantes nativos e repetindo em voz alta com atenção ao ritmo, entonação e sons difíceis.'
+            },
+            {
+              id: 'en1-t4',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 1 de Inglês',
+              detail: 'Revisar os 3 tempos verbais base, consolidar as 50 palavras/fórmulas em revisão espaçada e gravar um áudio curto de apresentação pessoal.'
+            }
+          ]
+        },
+        {
+          id: 'phase-en-2',
+          number: 2,
+          badgeText: 'EN2',
+          moduleId: 'mod-english',
+          theme: 'pink',
+          weeks: 'Semanas 5–8',
+          title: 'Compreensão Auditiva e Fala',
+          objective: 'Treinar o ouvido para o inglês natural e destravar a fala com prática constante e acolhedora.',
+          tasks: [
+            {
+              id: 'en2-t1',
+              period: 'Semanas 5–6',
+              category: 'study',
+              categoryLabel: 'Listening',
+              title: 'Assistir a vídeos/podcasts em inglês com legenda em inglês',
+              detail: 'Dedicar 15–20 minutos por dia a conteúdos de interesse (tecnologia, vlogs ou podcasts) usando legendas em inglês e anotando expressões úteis.'
+            },
+            {
+              id: 'en2-t2',
+              period: 'Semanas 6–8',
+              category: 'project',
+              categoryLabel: 'Speaking',
+              title: 'Praticar conversação usando IA',
+              detail: 'Simular diálogos práticos (rotina, daily standup, entrevistas ou viagens) por texto e voz, pedindo correções gentis e alternativas mais naturais.'
+            },
+            {
+              id: 'en2-t3',
+              period: 'Semanas 5–8',
+              category: 'project',
+              categoryLabel: 'Speaking',
+              title: 'Descrever sua rotina em voz alta',
+              detail: 'Narrar atividades do dia, planos e pensamentos em voz alta por 5–10 minutos diários para ganhar fluidez ao pensar diretamente em inglês.'
+            },
+            {
+              id: 'en2-t4',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 2 de Inglês',
+              detail: 'Sustentar uma conversa de 10 minutos com IA sem tradutor e compreender um vídeo ou episódio curto usando apenas legendas em inglês.'
+            }
+          ]
+        },
+        {
+          id: 'phase-en-3',
+          number: 3,
+          badgeText: 'EN3',
+          moduleId: 'mod-english',
+          theme: 'lilac',
+          weeks: 'Semanas 9–12',
+          title: 'Imersão Prática e Leitura',
+          objective: 'Integrar o inglês aos estudos e projetos técnicos através de leitura ativa, escrita semanal e vocabulário técnico.',
+          tasks: [
+            {
+              id: 'en3-t1',
+              period: 'Semanas 9–10',
+              category: 'study',
+              categoryLabel: 'Reading',
+              title: 'Ler artigos/textos curtos em inglês',
+              detail: 'Ler artigos curtos, blogs e newsletters em inglês focando em compreender a ideia principal pelo contexto antes de buscar palavras isoladas.'
+            },
+            {
+              id: 'en3-t2',
+              period: 'Semanas 9–12',
+              category: 'project',
+              categoryLabel: 'Writing',
+              title: 'Escrever um resumo semanal de estudos em inglês',
+              detail: 'Redigir um parágrafo semanal contando o que você estudou em programação e inglês, revisando clareza, tempos verbais e conectivos.'
+            },
+            {
+              id: 'en3-t3',
+              period: 'Semanas 11–12',
+              category: 'project',
+              categoryLabel: 'Inglês Técnico',
+              title: 'Traduzir trechos de textos técnicos',
+              detail: 'Escolher trechos de documentações oficiais (Python, FastAPI, PostgreSQL ou READMEs no GitHub) e traduzir para português natural, montando um glossário.'
+            },
+            {
+              id: 'en3-t4',
+              period: 'Checklist',
+              category: 'milestone',
+              categoryLabel: 'Marco da Fase',
+              title: 'Concluir marco da Fase 3 de Inglês',
+              detail: 'Completar ao menos 4 resumos semanais escritos em inglês e ler uma seção de documentação técnica diretamente no idioma original.'
+            }
+          ]
+        }
+      ];
+
+      const STUDY_GUIDE = [
+        {
+          id: 'guide-rules',
+          title: 'Regras de Ouro — Etapa Iniciante',
+          items: [
+            'Regra 30/70: no máximo 30% do tempo em aulas/leitura e 70% programando de verdade.',
+            'Fuja do Tutorial Hell: ao terminar uma aula prática, feche o vídeo e implemente 2 funcionalidades novas por conta própria.',
+            'Não decore sintaxe: entenda qual estrutura resolve qual problema e consulte a documentação oficial sem culpa.',
+            'Domine o Debugger: leia o stack trace de baixo para cima e inspecione variáveis antes de buscar respostas prontas.',
+            'Versione desde cedo: suba todos os projetos no GitHub com um README.md claro explicando o problema e como executar.'
+          ]
+        },
+        {
+          id: 'guide-habits',
+          title: 'Hábitos de Engenharia — Etapa Avançada',
+          items: [
+            'Escreva ADRs: documente em /docs/adr os motivos e trade-offs de cada decisão (ex.: PostgreSQL vs. MongoDB, filas vs. HTTP).',
+            'Teste no cenário de falha: derrube o Redis ou simule latência no banco para validar timeouts, retries e degradação graciosa.',
+            'Valorize o Monólito Modular: microserviços e Kubernetes adicionam alta complexidade operacional; domine bem o design modular antes de distribuir.',
+            'Proteja seu bolso na Nuvem: configure alertas de faturamento (ex.: $5 e $10) no primeiro dia e rode terraform destroy ao encerrar laboratórios.',
+            'Meça antes de otimizar: use EXPLAIN ANALYZE, benchmarks e métricas p95/p99 em vez de suposições.'
+          ]
+        },
+        {
+          id: 'guide-resources-basic',
+          title: 'Recursos Recomendados — Nível Básico',
+          items: [
+            'Aulas em Português: Curso em Vídeo (Gustavo Guanabara — Lógica de Programação e Python 3).',
+            'Prática de Lógica: Beecrowd (beecrowd.com.br), Exercism (exercism.org) e Wiki Python Brasil.',
+            'Base Teórica Forte: CS50x de Harvard (gratuito, com legendas em português).',
+            'Documentação Oficial: docs.python.org e tutorial oficial do FastAPI.'
+          ]
+        },
+        {
+          id: 'guide-resources-adv',
+          title: 'Referências de Alto Nível — Nível Avançado',
+          items: [
+            'Livros Essenciais: Designing Data-Intensive Applications (Martin Kleppmann) e Fundamentals of Software Architecture (Richards & Ford).',
+            'Arquitetura em Python: Architecture Patterns with Python (gratuito em cosmicpython.com).',
+            'Performance SQL: Use The Index, Luke (use-the-index-luke.com).',
+            'Trilhas e System Design: roadmap.sh (Backend, DevOps, System Design) e System Design Primer no GitHub.'
+          ]
+        },
+        {
+          id: 'guide-english',
+          title: 'Hábitos de Estudo — Inglês',
+          items: [
+            'Consistência diária: 20 a 30 minutos por dia rendem muito mais do que 3 horas só no fim de semana.',
+            'Aprenda em blocos (chunks): anote frases inteiras em vez de palavras soltas para fixar uso e preposições.',
+            'Fale desde a Semana 1: narrar sua rotina em voz alta e conversar com IA destrava a pronúncia sem pressão.',
+            'Conecte com tecnologia: troque o idioma do VS Code/GitHub para inglês e leia documentações oficiais aos poucos.'
+          ]
+        }
+      ];
+
+      /* =====================================================================
+       * 2. ESTRUTURAS INDEXADAS EM O(1) E ESTADO DA APLICAÇÃO
+       * ===================================================================== */
+      /** @type {Map<string, {done: boolean, note: string, updatedAt: number|null}>} */
+      const taskStateMap = new Map();
+
+      /** @type {Map<string, {phaseId: string, moduleId: string, searchBase: string, task: object}>} */
+      const taskMetaMap = new Map();
+
+      /** @type {Map<string, object>} */
+      const phaseMetaMap = new Map();
+
+      /** @type {Map<string, number>} */
+      const phaseNoteCountMap = new Map();
+
+      /** @type {Map<string, {total: number, done: number, moduleId: string, taskIds: string[]}>} */
+      const phaseStatsMap = new Map();
+
+      /** @type {Map<string, {total: number, done: number}>} */
+      const moduleStatsMap = new Map();
+
+      /** @type {Map<string, object>} */
+      const domTaskRefs = new Map();
+
+      /** @type {Map<string, object>} */
+      const domPhaseRefs = new Map();
+
+      /** @type {Map<string, HTMLElement>} */
+      const domModuleBanners = new Map();
+
+      /** @type {Map<string, number>} */
+      const noteDebounceTimers = new Map();
+
+      const globalStats = { total: 0, done: 0 };
+
+      const filterState = {
+        query: '',
+        normalizedQuery: '',
+        phaseOrModule: 'all',
+        status: 'all'
+      };
+
+      const uiState = {
+        activeTab: 'dev',
+        expandedPhases: new Set(['phase-1', 'phase-en-1']),
+        lastSavedAt: null
+      };
+
+      /* =====================================================================
+       * 3. UTILITÁRIOS SEGUROS (ZERO innerHTML, NORMALIZAÇÃO E SVG DOM)
+       * ===================================================================== */
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      }
+
+      function createSvgIcon(shapes, size = 16, strokeWidth = 2.2) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', String(strokeWidth));
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+
+        for (const shape of shapes) {
+          const el = document.createElementNS(SVG_NS, shape.tag);
+          for (const [attr, val] of Object.entries(shape.attrs)) {
+            el.setAttribute(attr, String(val));
+          }
+          svg.appendChild(el);
+        }
+        return svg;
+      }
+
+      function formatTimeHHMMSS(timestamp) {
+        const d = new Date(timestamp);
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString('pt-BR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
+
+      function isPlainObject(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      /* =====================================================================
+       * 4. TOASTS ACESSÍVEIS
+       * ===================================================================== */
+      const toastRegion = document.getElementById('toast-region');
+
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.setAttribute('role', 'status');
+        toast.textContent = message;
+        toastRegion.appendChild(toast);
+
+        window.setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'opacity 200ms ease, transform 200ms ease';
+          window.setTimeout(() => {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 220);
+        }, 3200);
+      }
+
+      /* =====================================================================
+       * 5. INICIALIZAÇÃO DOS ÍNDICES O(1)
+       * ===================================================================== */
+      function initIndexes() {
+        for (const mod of MODULES) {
+          moduleStatsMap.set(mod.id, { total: 0, done: 0 });
+        }
+
+        for (const phase of STUDY_PLAN) {
+          phaseMetaMap.set(phase.id, phase);
+          phaseNoteCountMap.set(phase.id, 0);
+
+          const taskIds = [];
+          const phaseStat = { total: phase.tasks.length, done: 0, moduleId: phase.moduleId };
+          phaseStatsMap.set(phase.id, phaseStat);
+
+          const modStat = moduleStatsMap.get(phase.moduleId);
+          modStat.total += phase.tasks.length;
+          globalStats.total += phase.tasks.length;
+
+          for (const task of phase.tasks) {
+            taskIds.push(task.id);
+            taskStateMap.set(task.id, {
+              done: false,
+              note: '',
+              updatedAt: null
+            });
+
+            const modInfo = MODULES.find((m) => m.id === phase.moduleId);
+            const searchBase = normalizeText(
+              `${modInfo ? modInfo.shortTitle : ''} ${phase.title} ${phase.weeks} ${task.period} ${task.categoryLabel} ${task.title} ${task.detail}`
+            );
+
+            taskMetaMap.set(task.id, {
+              phaseId: phase.id,
+              moduleId: phase.moduleId,
+              searchBase,
+              task
+            });
+          }
+
+          phaseStat.taskIds = taskIds;
+        }
+      }
+
+      function recalculateStatsFromState() {
+        globalStats.done = 0;
+        for (const modStat of moduleStatsMap.values()) {
+          modStat.done = 0;
+        }
+
+        for (const [phaseId, phaseStat] of phaseStatsMap.entries()) {
+          let phaseDone = 0;
+          let phaseNotes = 0;
+          for (const taskId of phaseStat.taskIds) {
+            const st = taskStateMap.get(taskId);
+            if (st) {
+              if (st.done) phaseDone += 1;
+              if (st.note.trim().length > 0) phaseNotes += 1;
+            }
+          }
+          phaseStat.done = phaseDone;
+          phaseNoteCountMap.set(phaseId, phaseNotes);
+          moduleStatsMap.get(phaseStat.moduleId).done += phaseDone;
+          globalStats.done += phaseDone;
+        }
+      }
+
+      /* =====================================================================
+       * 6. PERSISTÊNCIA (localStorage) E VALIDAÇÃO DE BACKUP (.json)
+       * ===================================================================== */
+      const lastSavedIndicatorEl = document.getElementById('last-saved-indicator');
+
+      function renderLastSaved() {
+        if (uiState.lastSavedAt) {
+          lastSavedIndicatorEl.textContent = `Último salvamento: ${formatTimeHHMMSS(uiState.lastSavedAt)}`;
+        } else {
+          lastSavedIndicatorEl.textContent = 'Salvo automaticamente neste navegador';
+        }
+      }
+
+      function buildSerializablePayload() {
+        const tasksObj = Object.create(null);
+        for (const [taskId, state] of taskStateMap.entries()) {
+          if (state.done || state.note.length > 0) {
+            tasksObj[taskId] = {
+              done: Boolean(state.done),
+              note: state.note,
+              updatedAt: state.updatedAt
+            };
+          }
+        }
+
+        return {
+          appId: BACKUP_APP_ID,
+          schemaVersion: BACKUP_SCHEMA_VERSION,
+          exportedAt: new Date().toISOString(),
+          lastSavedAt: uiState.lastSavedAt,
+          tasks: tasksObj,
+          pomodoro: {
+            completedCycles: pomodoro.completedCycles,
+            muted: pomodoro.muted
+          },
+          ui: {
+            activeTab: uiState.activeTab,
+            expandedPhases: Array.from(uiState.expandedPhases)
+          }
+        };
+      }
+
+      function persistState() {
+        uiState.lastSavedAt = Date.now();
+        try {
+          const payload = buildSerializablePayload();
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          renderLastSaved();
+        } catch (err) {
+          lastSavedIndicatorEl.textContent = 'Não foi possível salvar no navegador';
+          showToast('Aviso: limite de armazenamento local atingido ou bloqueado.', 'error');
+        }
+      }
+
+      /**
+       * Valida rigorosamente a estrutura de um backup antes de sobrescrever os dados.
+       * @param {unknown} raw
+       * @returns {{valid: boolean, error?: string, data?: object}}
+       */
+      function validateBackupPayload(raw) {
+        if (!isPlainObject(raw)) {
+          return { valid: false, error: 'O arquivo JSON precisa conter um objeto válido na raiz.' };
+        }
+
+        if (raw.appId !== BACKUP_APP_ID) {
+          return { valid: false, error: 'Este JSON não pertence a este Caderno de Estudos.' };
+        }
+
+        if (!Number.isInteger(raw.schemaVersion) || raw.schemaVersion < 1 || raw.schemaVersion > BACKUP_SCHEMA_VERSION) {
+          return { valid: false, error: 'Versão de backup incompatível.' };
+        }
+
+        if (!isPlainObject(raw.tasks)) {
+          return { valid: false, error: 'Campo "tasks" ausente ou inválido no backup.' };
+        }
+
+        const sanitizedTasks = new Map();
+        const forbiddenKeys = new Set(['__proto__', 'constructor', 'prototype']);
+
+        for (const [taskId, entry] of Object.entries(raw.tasks)) {
+          if (forbiddenKeys.has(taskId)) continue;
+          if (!isPlainObject(entry)) {
+            return { valid: false, error: `Registro de tarefa inválido para "${taskId}".` };
+          }
+          if (typeof entry.done !== 'boolean') {
+            return { valid: false, error: `Campo "done" precisa ser booleano em "${taskId}".` };
+          }
+          if (typeof entry.note !== 'string') {
+            return { valid: false, error: `Campo "note" precisa ser texto em "${taskId}".` };
+          }
+          if (entry.note.length > MAX_NOTE_LENGTH) {
+            return { valid: false, error: `Anotação muito extensa em "${taskId}".` };
+          }
+          const updatedAt = (typeof entry.updatedAt === 'number' && Number.isFinite(entry.updatedAt))
+            ? entry.updatedAt
+            : null;
+
+          if (taskMetaMap.has(taskId)) {
+            sanitizedTasks.set(taskId, {
+              done: entry.done,
+              note: entry.note,
+              updatedAt
+            });
+          }
+        }
+
+        let completedCycles = 0;
+        let muted = false;
+        if (raw.pomodoro !== undefined) {
+          if (!isPlainObject(raw.pomodoro)) {
+            return { valid: false, error: 'Seção "pomodoro" inválida no backup.' };
+          }
+          if (raw.pomodoro.completedCycles !== undefined) {
+            if (!Number.isInteger(raw.pomodoro.completedCycles) || raw.pomodoro.completedCycles < 0) {
+              return { valid: false, error: 'Contador de ciclos Pomodoro inválido.' };
+            }
+            completedCycles = raw.pomodoro.completedCycles;
+          }
+          if (raw.pomodoro.muted !== undefined) {
+            if (typeof raw.pomodoro.muted !== 'boolean') {
+              return { valid: false, error: 'Configuração de som Pomodoro inválida.' };
+            }
+            muted = raw.pomodoro.muted;
+          }
+        }
+
+        const expandedPhases = new Set();
+        let activeTab = 'dev';
+        if (raw.ui !== undefined) {
+          if (!isPlainObject(raw.ui)) {
+            return { valid: false, error: 'Seção "ui" inválida no backup.' };
+          }
+          if (raw.ui.activeTab !== undefined) {
+            if (typeof raw.ui.activeTab !== 'string' || !TAB_BY_ID.has(raw.ui.activeTab)) {
+              return { valid: false, error: 'Aba ativa inválida no backup.' };
+            }
+            activeTab = raw.ui.activeTab;
+          }
+          if (raw.ui.expandedPhases !== undefined) {
+            if (!Array.isArray(raw.ui.expandedPhases)) {
+              return { valid: false, error: 'Lista de fases expandidas inválida.' };
+            }
+            for (const phaseId of raw.ui.expandedPhases) {
+              if (typeof phaseId === 'string' && phaseStatsMap.has(phaseId)) {
+                expandedPhases.add(phaseId);
+              }
+            }
+          }
+        }
+
+        const lastSavedAt = (typeof raw.lastSavedAt === 'number' && Number.isFinite(raw.lastSavedAt))
+          ? raw.lastSavedAt
+          : Date.now();
+
+        return {
+          valid: true,
+          data: {
+            tasks: sanitizedTasks,
+            completedCycles,
+            muted,
+            activeTab,
+            expandedPhases,
+            lastSavedAt
+          }
+        };
+      }
+
+      function applyValidatedData(data) {
+        // Limpa timers pendentes antes de substituir o estado
+        for (const timerId of noteDebounceTimers.values()) {
+          window.clearTimeout(timerId);
+        }
+        noteDebounceTimers.clear();
+
+        // Reseta e aplica tarefas
+        for (const [taskId, state] of taskStateMap.entries()) {
+          const incoming = data.tasks.get(taskId);
+          if (incoming) {
+            state.done = incoming.done;
+            state.note = incoming.note;
+            state.updatedAt = incoming.updatedAt;
+          } else {
+            state.done = false;
+            state.note = '';
+            state.updatedAt = null;
+          }
+        }
+
+        pomodoro.completedCycles = data.completedCycles;
+        pomodoro.muted = data.muted;
+        uiState.lastSavedAt = data.lastSavedAt;
+        uiState.activeTab = TAB_BY_ID.has(data.activeTab) ? data.activeTab : 'dev';
+
+        if (data.expandedPhases.size > 0) {
+          uiState.expandedPhases = new Set(data.expandedPhases);
+        }
+
+        recalculateStatsFromState();
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const rawStr = window.localStorage.getItem(STORAGE_KEY);
+          if (!rawStr) return;
+          const parsed = JSON.parse(rawStr);
+          const result = validateBackupPayload(parsed);
+          if (result.valid) {
+            applyValidatedData(result.data);
+          }
+        } catch (err) {
+          // Ignora silenciosamente estado corrompido ou indisponível
+        }
+      }
+
+      /* =====================================================================
+       * 7. CONSTRUÇÃO DO DOM (100% DOM API, ZERO innerHTML)
+       * ===================================================================== */
+      const phasesContainerEl = document.getElementById('phases-container');
+      const phaseFilterSelectEl = document.getElementById('phase-filter');
+      const emptyStateEl = document.getElementById('empty-state');
+      const visibleResultsCounterEl = document.getElementById('visible-results-counter');
+
+      const tabBtns = Array.from(document.querySelectorAll('[data-tab-id]'));
+      const tabDevBadgeEl = document.getElementById('tab-dev-badge');
+      const tabEnglishBadgeEl = document.getElementById('tab-english-badge');
+
+      const overallCountTextEl = document.getElementById('overall-count-text');
+      const overallPercentBadgeEl = document.getElementById('overall-percent-badge');
+      const overallProgressbarEl = document.getElementById('overall-progressbar');
+      const overallProgressFillEl = document.getElementById('overall-progress-fill');
+      const mod1ProgressTextEl = document.getElementById('mod1-progress-text');
+      const mod2ProgressTextEl = document.getElementById('mod2-progress-text');
+      const modEnglishProgressTextEl = document.getElementById('mod-english-progress-text');
+
+      function populatePhaseFilterOptions() {
+        const activeTab = TAB_BY_ID.get(uiState.activeTab) || TABS[0];
+        const allowedModules = new Set(activeTab.moduleIds);
+        const frag = document.createDocumentFragment();
+
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = `Todas as fases de ${activeTab.label}`;
+        frag.appendChild(allOpt);
+
+        if (activeTab.id === 'dev') {
+          const optMod1 = document.createElement('option');
+          optMod1.value = 'mod-1';
+          optMod1.textContent = 'Módulo I — Nível Básico (Fases 1 a 4)';
+          const optMod2 = document.createElement('option');
+          optMod2.value = 'mod-2';
+          optMod2.textContent = 'Módulo II — Nível Avançado (Fases 5 a 8)';
+          frag.appendChild(optMod1);
+          frag.appendChild(optMod2);
+        }
+
+        const optGroupsByMod = new Map();
+        const groupLabels = {
+          'mod-1': 'Módulo I — Nível Básico',
+          'mod-2': 'Módulo II — Nível Avançado',
+          'mod-english': 'Estudos de Inglês'
+        };
+
+        for (const mod of MODULES) {
+          if (!allowedModules.has(mod.id)) continue;
+          const og = document.createElement('optgroup');
+          og.label = groupLabels[mod.id] || mod.shortTitle;
+          optGroupsByMod.set(mod.id, og);
+        }
+
+        for (const phase of STUDY_PLAN) {
+          if (!allowedModules.has(phase.moduleId)) continue;
+          const opt = document.createElement('option');
+          opt.value = phase.id;
+          opt.textContent = `Fase ${phase.number}: ${phase.title} (${phase.weeks})`;
+          const targetGroup = optGroupsByMod.get(phase.moduleId);
+          if (targetGroup) {
+            targetGroup.appendChild(opt);
+          }
+        }
+
+        for (const og of optGroupsByMod.values()) {
+          frag.appendChild(og);
+        }
+
+        phaseFilterSelectEl.replaceChildren(frag);
+        const hasSelectedOption = Array.from(phaseFilterSelectEl.options).some(
+          (opt) => opt.value === filterState.phaseOrModule
+        );
+        if (!hasSelectedOption) {
+          filterState.phaseOrModule = 'all';
+        }
+        phaseFilterSelectEl.value = filterState.phaseOrModule;
+      }
+
+      function buildTaskElement(task, phase) {
+        const state = taskStateMap.get(task.id);
+        const li = document.createElement('li');
+        li.className = 'task-item';
+        if (state.done) li.classList.add('is-done');
+        li.dataset.taskId = task.id;
+
+        // Linha principal da tarefa
+        const mainRow = document.createElement('div');
+        mainRow.className = 'task-main-row';
+
+        // Checkbox customizado
+        const checkboxWrap = document.createElement('div');
+        checkboxWrap.className = 'task-checkbox-wrap';
+
+        const checkboxId = `chk-${task.id}`;
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = checkboxId;
+        checkbox.className = 'task-checkbox-input';
+        checkbox.checked = state.done;
+        checkbox.setAttribute('aria-label', `Marcar tarefa como concluída: ${task.title}`);
+
+        const checkboxVisual = document.createElement('span');
+        checkboxVisual.className = 'task-checkbox-visual';
+        checkboxVisual.setAttribute('aria-hidden', 'true');
+        checkboxVisual.appendChild(
+          createSvgIcon([{ tag: 'polyline', attrs: { points: '20 6 9 17 4 12' } }], 14, 3)
+        );
+
+        checkboxWrap.appendChild(checkbox);
+        checkboxWrap.appendChild(checkboxVisual);
+
+        // Corpo textual da tarefa
+        const body = document.createElement('div');
+        body.className = 'task-body';
+
+        const tagsRow = document.createElement('div');
+        tagsRow.className = 'task-tags-row';
+
+        const periodTag = document.createElement('span');
+        periodTag.className = 'task-tag tag-period';
+        periodTag.textContent = task.period;
+
+        const catTag = document.createElement('span');
+        catTag.className = `task-tag tag-${task.category}`;
+        catTag.textContent = task.categoryLabel;
+
+        const noteMatchTag = document.createElement('span');
+        noteMatchTag.className = 'task-tag tag-note-match';
+        noteMatchTag.textContent = 'Encontrado nas anotações';
+        noteMatchTag.hidden = true;
+
+        tagsRow.appendChild(periodTag);
+        tagsRow.appendChild(catTag);
+        tagsRow.appendChild(noteMatchTag);
+
+        const titleLabel = document.createElement('label');
+        titleLabel.className = 'task-title-label';
+        titleLabel.setAttribute('for', checkboxId);
+        titleLabel.textContent = task.title;
+
+        const detailP = document.createElement('p');
+        detailP.className = 'task-detail';
+        detailP.textContent = task.detail;
+
+        body.appendChild(tagsRow);
+        body.appendChild(titleLabel);
+        body.appendChild(detailP);
+
+        // Botão para abrir Modal Ampliado de Anotações
+        const noteToggleBtn = document.createElement('button');
+        noteToggleBtn.type = 'button';
+        noteToggleBtn.className = 'note-toggle-btn';
+        if (state.note.trim().length > 0) {
+          noteToggleBtn.classList.add('has-note');
+        }
+        noteToggleBtn.setAttribute('aria-haspopup', 'dialog');
+        noteToggleBtn.setAttribute('aria-label', `Ver ou editar notas da tarefa ${task.title}`);
+
+        const noteIcon = createSvgIcon([
+          { tag: 'path', attrs: { d: 'M12 20h9' } },
+          { tag: 'path', attrs: { d: 'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z' } }
+        ], 14, 2);
+
+        const noteBtnText = document.createElement('span');
+        noteBtnText.textContent = 'Ver / Editar Notas';
+
+        const noteDot = document.createElement('span');
+        noteDot.className = 'note-indicator-dot';
+        noteDot.setAttribute('aria-hidden', 'true');
+
+        noteToggleBtn.appendChild(noteIcon);
+        noteToggleBtn.appendChild(noteBtnText);
+        noteToggleBtn.appendChild(noteDot);
+
+        mainRow.appendChild(checkboxWrap);
+        mainRow.appendChild(body);
+        mainRow.appendChild(noteToggleBtn);
+
+        li.appendChild(mainRow);
+
+        // Listeners O(1)
+        checkbox.addEventListener('change', () => {
+          handleToggleTask(task.id, checkbox.checked);
+        });
+
+        noteToggleBtn.addEventListener('click', () => {
+          openNotesModal(phase.id, task.id, noteToggleBtn);
+        });
+
+        domTaskRefs.set(task.id, {
+          itemEl: li,
+          checkboxEl: checkbox,
+          noteBtnEl: noteToggleBtn,
+          noteMatchTagEl: noteMatchTag
+        });
+
+        return li;
+      }
+
+      function buildPhasesDOM() {
+        const fragment = document.createDocumentFragment();
+        let currentModuleId = null;
+
+        for (const phase of STUDY_PLAN) {
+          if (phase.moduleId !== currentModuleId) {
+            currentModuleId = phase.moduleId;
+            const modInfo = MODULES.find((m) => m.id === currentModuleId);
+            const banner = document.createElement('div');
+            banner.className = `module-banner ${modInfo.className}`;
+            banner.dataset.moduleId = modInfo.id;
+            banner.textContent = modInfo.bannerTitle;
+            domModuleBanners.set(modInfo.id, banner);
+            fragment.appendChild(banner);
+          }
+
+          const isExpanded = uiState.expandedPhases.has(phase.id);
+
+          const section = document.createElement('section');
+          section.className = `phase-card theme-${phase.theme}`;
+          if (isExpanded) section.classList.add('is-open');
+          section.dataset.phaseId = phase.id;
+          section.setAttribute('aria-label', `Fase ${phase.number}: ${phase.title}`);
+
+          const collapseId = `phase-body-${phase.id}`;
+
+          // Cabeçalho clicável do accordion
+          const headerBtn = document.createElement('button');
+          headerBtn.type = 'button';
+          headerBtn.className = 'phase-header-btn';
+          headerBtn.setAttribute('aria-expanded', String(isExpanded));
+          headerBtn.setAttribute('aria-controls', collapseId);
+          headerBtn.setAttribute('aria-label', `Expandir ou recolher Fase ${phase.number}: ${phase.title}`);
+
+          const headerTop = document.createElement('div');
+          headerTop.className = 'phase-header-top';
+
+          const titleGroup = document.createElement('div');
+          titleGroup.className = 'phase-title-group';
+
+          const numBadge = document.createElement('span');
+          numBadge.className = 'phase-number-badge';
+          numBadge.textContent = phase.badgeText || `F${phase.number}`;
+          numBadge.setAttribute('aria-hidden', 'true');
+
+          const headings = document.createElement('div');
+          headings.className = 'phase-headings';
+
+          const weeksRow = document.createElement('div');
+          weeksRow.className = 'phase-weeks-row';
+
+          const weeksPill = document.createElement('span');
+          weeksPill.className = 'phase-weeks-pill';
+          weeksPill.textContent = phase.weeks;
+          weeksRow.appendChild(weeksPill);
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'phase-title';
+          titleEl.textContent = `Fase ${phase.number}: ${phase.title}`;
+
+          headings.appendChild(weeksRow);
+          headings.appendChild(titleEl);
+
+          titleGroup.appendChild(numBadge);
+          titleGroup.appendChild(headings);
+
+          const rightMeta = document.createElement('div');
+          rightMeta.className = 'phase-right-meta';
+
+          const counterPill = document.createElement('span');
+          counterPill.className = 'phase-counter-pill';
+          counterPill.textContent = `0/${phase.tasks.length}`;
+
+          const chevronWrap = document.createElement('span');
+          chevronWrap.className = 'phase-chevron';
+          chevronWrap.setAttribute('aria-hidden', 'true');
+          chevronWrap.appendChild(
+            createSvgIcon([{ tag: 'polyline', attrs: { points: '6 9 12 15 18 9' } }], 16, 2.4)
+          );
+
+          rightMeta.appendChild(counterPill);
+          rightMeta.appendChild(chevronWrap);
+
+          headerTop.appendChild(titleGroup);
+          headerTop.appendChild(rightMeta);
+
+          const objP = document.createElement('p');
+          objP.className = 'phase-objective';
+          objP.textContent = phase.objective;
+
+          const progRow = document.createElement('div');
+          progRow.className = 'phase-progress-row';
+
+          const progTrack = document.createElement('div');
+          progTrack.className = 'phase-progress-track';
+
+          const progFill = document.createElement('div');
+          progFill.className = 'phase-progress-fill';
+          progTrack.appendChild(progFill);
+
+          const percentText = document.createElement('span');
+          percentText.className = 'phase-percent-text';
+          percentText.textContent = '0%';
+
+          progRow.appendChild(progTrack);
+          progRow.appendChild(percentText);
+
+          headerBtn.appendChild(headerTop);
+          headerBtn.appendChild(objP);
+          headerBtn.appendChild(progRow);
+
+          // Barra de ação da Fase (irmã do botão do accordion) para abrir o modal de notas
+          const phaseActionsBar = document.createElement('div');
+          phaseActionsBar.className = 'phase-actions-bar';
+
+          const phaseNoteBtn = document.createElement('button');
+          phaseNoteBtn.type = 'button';
+          phaseNoteBtn.className = 'note-toggle-btn';
+          phaseNoteBtn.setAttribute('aria-haspopup', 'dialog');
+          phaseNoteBtn.setAttribute('aria-label', `Ver ou editar notas da Fase ${phase.number}: ${phase.title}`);
+
+          const phaseNoteIcon = createSvgIcon([
+            { tag: 'path', attrs: { d: 'M12 20h9' } },
+            { tag: 'path', attrs: { d: 'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z' } }
+          ], 14, 2);
+
+          const phaseNoteLabel = document.createElement('span');
+          phaseNoteLabel.textContent = 'Ver / Editar Notas';
+
+          const phaseNoteDot = document.createElement('span');
+          phaseNoteDot.className = 'note-indicator-dot';
+          phaseNoteDot.setAttribute('aria-hidden', 'true');
+
+          phaseNoteBtn.appendChild(phaseNoteIcon);
+          phaseNoteBtn.appendChild(phaseNoteLabel);
+          phaseNoteBtn.appendChild(phaseNoteDot);
+          phaseActionsBar.appendChild(phaseNoteBtn);
+
+          // Lista de tarefas dentro do accordion
+          const collapseDiv = document.createElement('div');
+          collapseDiv.id = collapseId;
+          collapseDiv.className = 'phase-collapse';
+
+          const collapseInner = document.createElement('div');
+          collapseInner.className = 'phase-collapse-inner';
+
+          const ul = document.createElement('ul');
+          ul.className = 'task-list';
+
+          for (const task of phase.tasks) {
+            ul.appendChild(buildTaskElement(task, phase));
+          }
+
+          collapseInner.appendChild(ul);
+          collapseDiv.appendChild(collapseInner);
+
+          section.appendChild(headerBtn);
+          section.appendChild(phaseActionsBar);
+          section.appendChild(collapseDiv);
+
+          headerBtn.addEventListener('click', () => {
+            togglePhaseAccordion(phase.id);
+          });
+
+          phaseNoteBtn.addEventListener('click', () => {
+            // Abre o modal na primeira tarefa com anotação desta fase, ou na primeira tarefa
+            const firstAnnotated = phase.tasks.find((t) => {
+              const st = taskStateMap.get(t.id);
+              return st && st.note.trim().length > 0;
+            });
+            const initialTaskId = firstAnnotated ? firstAnnotated.id : phase.tasks[0].id;
+            openNotesModal(phase.id, initialTaskId, phaseNoteBtn);
+          });
+
+          domPhaseRefs.set(phase.id, {
+            sectionEl: section,
+            headerBtnEl: headerBtn,
+            counterEl: counterPill,
+            barFillEl: progFill,
+            percentEl: percentText,
+            phaseNoteBtnEl: phaseNoteBtn,
+            phaseNoteLabelEl: phaseNoteLabel
+          });
+
+          fragment.appendChild(section);
+        }
+
+        phasesContainerEl.replaceChildren(fragment);
+      }
+
+      function buildGuideDOM() {
+        const container = document.getElementById('guide-container');
+        const fragment = document.createDocumentFragment();
+
+        for (const group of STUDY_GUIDE) {
+          const item = document.createElement('div');
+          item.className = 'guide-item';
+
+          const bodyId = `guide-body-${group.id}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'guide-trigger';
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-controls', bodyId);
+          btn.setAttribute('aria-label', `Alternar seção ${group.title}`);
+
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = group.title;
+
+          const chev = document.createElement('span');
+          chev.className = 'guide-chevron';
+          chev.appendChild(
+            createSvgIcon([{ tag: 'polyline', attrs: { points: '6 9 12 15 18 9' } }], 15, 2.3)
+          );
+
+          btn.appendChild(titleSpan);
+          btn.appendChild(chev);
+
+          const collapse = document.createElement('div');
+          collapse.id = bodyId;
+          collapse.className = 'guide-collapse';
+
+          const inner = document.createElement('div');
+          inner.className = 'guide-collapse-inner';
+
+          const ul = document.createElement('ul');
+          ul.className = 'guide-list';
+          for (const text of group.items) {
+            const li = document.createElement('li');
+            li.textContent = text;
+            ul.appendChild(li);
+          }
+
+          inner.appendChild(ul);
+          collapse.appendChild(inner);
+
+          item.appendChild(btn);
+          item.appendChild(collapse);
+
+          btn.addEventListener('click', () => {
+            const open = item.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', String(open));
+          });
+
+          fragment.appendChild(item);
+        }
+
+        container.replaceChildren(fragment);
+      }
+
+      /* =====================================================================
+       * 8. ATUALIZAÇÕES DE ESTADO, ABAS E MODAL AMPLIADO DE ANOTAÇÕES (O(1))
+       * ===================================================================== */
+      function updateOverallProgressUI() {
+        const pct = globalStats.total > 0
+          ? Math.round((globalStats.done / globalStats.total) * 100)
+          : 0;
+
+        overallCountTextEl.textContent = `${globalStats.done} de ${globalStats.total} tarefas concluídas`;
+        overallPercentBadgeEl.textContent = `${pct}%`;
+        overallProgressbarEl.setAttribute('aria-valuenow', String(pct));
+        overallProgressFillEl.style.width = `${pct}%`;
+
+        const m1 = moduleStatsMap.get('mod-1');
+        const m2 = moduleStatsMap.get('mod-2');
+        const mEn = moduleStatsMap.get('mod-english');
+        mod1ProgressTextEl.textContent = `Módulo I (Básico): ${m1.done}/${m1.total}`;
+        mod2ProgressTextEl.textContent = `Módulo II (Avançado): ${m2.done}/${m2.total}`;
+        modEnglishProgressTextEl.textContent = `Estudos de Inglês: ${mEn.done}/${mEn.total}`;
+
+        tabDevBadgeEl.textContent = `${m1.done + m2.done}/${m1.total + m2.total}`;
+        tabEnglishBadgeEl.textContent = `${mEn.done}/${mEn.total}`;
+      }
+
+      function updatePhaseProgressUI(phaseId) {
+        const stat = phaseStatsMap.get(phaseId);
+        const refs = domPhaseRefs.get(phaseId);
+        if (!stat || !refs) return;
+
+        const pct = stat.total > 0 ? Math.round((stat.done / stat.total) * 100) : 0;
+        refs.counterEl.textContent = `${stat.done}/${stat.total}`;
+        refs.barFillEl.style.width = `${pct}%`;
+        refs.percentEl.textContent = `${pct}%`;
+      }
+
+      function updatePhaseNoteIndicatorUI(phaseId) {
+        const refs = domPhaseRefs.get(phaseId);
+        if (!refs) return;
+        const count = phaseNoteCountMap.get(phaseId) || 0;
+        refs.phaseNoteBtnEl.classList.toggle('has-note', count > 0);
+        refs.phaseNoteLabelEl.textContent = count > 0
+          ? `Ver / Editar Notas (${count})`
+          : 'Ver / Editar Notas';
+      }
+
+      function renderTabsUI() {
+        for (const btn of tabBtns) {
+          const isActive = btn.dataset.tabId === uiState.activeTab;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.tabIndex = isActive ? 0 : -1;
+        }
+        phasesContainerEl.setAttribute('aria-labelledby', `tab-${uiState.activeTab}`);
+      }
+
+      function setActiveTab(tabId, { persist = true } = {}) {
+        if (!TAB_BY_ID.has(tabId)) return;
+        uiState.activeTab = tabId;
+        filterState.phaseOrModule = 'all';
+        renderTabsUI();
+        populatePhaseFilterOptions();
+        applyFilters();
+        if (persist) {
+          persistState();
+        }
+      }
+
+      for (const btn of tabBtns) {
+        btn.addEventListener('click', () => {
+          setActiveTab(btn.dataset.tabId, { persist: true });
+        });
+
+        btn.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          const currentIdx = tabBtns.indexOf(btn);
+          const dir = event.key === 'ArrowRight' ? 1 : -1;
+          const nextBtn = tabBtns[(currentIdx + dir + tabBtns.length) % tabBtns.length];
+          setActiveTab(nextBtn.dataset.tabId, { persist: true });
+          nextBtn.focus();
+        });
+      }
+
+      function syncAllTaskAndPhaseDOM() {
+        for (const [taskId, state] of taskStateMap.entries()) {
+          const refs = domTaskRefs.get(taskId);
+          if (!refs) continue;
+          refs.checkboxEl.checked = state.done;
+          refs.itemEl.classList.toggle('is-done', state.done);
+          refs.noteBtnEl.classList.toggle('has-note', state.note.trim().length > 0);
+        }
+
+        for (const phase of STUDY_PLAN) {
+          updatePhaseProgressUI(phase.id);
+          updatePhaseNoteIndicatorUI(phase.id);
+          const refs = domPhaseRefs.get(phase.id);
+          const open = uiState.expandedPhases.has(phase.id);
+          refs.sectionEl.classList.toggle('is-open', open);
+          refs.headerBtnEl.setAttribute('aria-expanded', String(open));
+        }
+
+        renderTabsUI();
+        populatePhaseFilterOptions();
+        updateOverallProgressUI();
+        renderLastSaved();
+        renderPomodoroUI();
+        applyFilters();
+      }
+
+      function handleToggleTask(taskId, isDone) {
+        const state = taskStateMap.get(taskId);
+        const meta = taskMetaMap.get(taskId);
+        const refs = domTaskRefs.get(taskId);
+        if (!state || !meta || !refs) return;
+        if (state.done === isDone) return;
+
+        const delta = isDone ? 1 : -1;
+        state.done = isDone;
+        state.updatedAt = Date.now();
+
+        globalStats.done += delta;
+        phaseStatsMap.get(meta.phaseId).done += delta;
+        moduleStatsMap.get(meta.moduleId).done += delta;
+
+        refs.itemEl.classList.toggle('is-done', isDone);
+        updatePhaseProgressUI(meta.phaseId);
+        updateOverallProgressUI();
+        persistState();
+
+        // Se houver filtro por status ativo, reavalia visibilidade suavemente
+        if (filterState.status !== 'all') {
+          applyFilters();
+        }
+      }
+
+      function commitTaskNote(taskId, value, { persist = true } = {}) {
+        const state = taskStateMap.get(taskId);
+        const meta = taskMetaMap.get(taskId);
+        const refs = domTaskRefs.get(taskId);
+        if (!state || !meta || !refs) return;
+
+        const hadNote = state.note.trim().length > 0;
+        const hasNote = value.trim().length > 0;
+
+        state.note = value;
+        if (hadNote !== hasNote) {
+          const prevCount = phaseNoteCountMap.get(meta.phaseId) || 0;
+          phaseNoteCountMap.set(meta.phaseId, Math.max(0, prevCount + (hasNote ? 1 : -1)));
+          updatePhaseNoteIndicatorUI(meta.phaseId);
+        }
+
+        refs.noteBtnEl.classList.toggle('has-note', hasNote);
+
+        if (persist) {
+          state.updatedAt = Date.now();
+          persistState();
+          if (filterState.normalizedQuery.length > 0) {
+            applyFilters();
+          }
+        }
+      }
+
+      function handleNoteInput(taskId, value) {
+        commitTaskNote(taskId, value, { persist: false });
+        updateNotesModalCharCount(value.length);
+        notesModalStatusEl.textContent = 'Salvando...';
+
+        if (noteDebounceTimers.has(taskId)) {
+          window.clearTimeout(noteDebounceTimers.get(taskId));
+        }
+
+        const timerId = window.setTimeout(() => {
+          noteDebounceTimers.delete(taskId);
+          commitTaskNote(taskId, value, { persist: true });
+          refreshNotesModalSelectOptionLabel(taskId);
+          if (notesModalState.taskId === taskId) {
+            notesModalStatusEl.textContent = value.length > 0 ? 'Salvo automaticamente ✓' : 'Anotação vazia';
+          }
+        }, NOTE_DEBOUNCE_MS);
+
+        noteDebounceTimers.set(taskId, timerId);
+      }
+
+      function flushPendingNoteSave(taskId) {
+        if (!taskId) return;
+        if (noteDebounceTimers.has(taskId)) {
+          window.clearTimeout(noteDebounceTimers.get(taskId));
+          noteDebounceTimers.delete(taskId);
+          const state = taskStateMap.get(taskId);
+          if (state) {
+            commitTaskNote(taskId, state.note, { persist: true });
+          }
+        }
+      }
+
+      /* ---------- Controlador do Modal Ampliado de Anotações ---------- */
+      const notesModalEl = document.getElementById('notes-modal');
+      const notesModalPhaseBadgeEl = document.getElementById('notes-modal-phase-badge');
+      const notesModalPhaseWeeksEl = document.getElementById('notes-modal-phase-weeks');
+      const notesModalTitleEl = document.getElementById('notes-modal-title');
+      const notesModalTaskSelectEl = document.getElementById('notes-modal-task-select');
+      const notesModalTextareaEl = document.getElementById('notes-modal-textarea');
+      const notesModalCharCountEl = document.getElementById('notes-modal-char-count');
+      const notesModalStatusEl = document.getElementById('notes-modal-status');
+      const notesModalXBtnEl = document.getElementById('notes-modal-x-btn');
+      const notesModalCloseBtnEl = document.getElementById('notes-modal-close-btn');
+      const notesModalSaveBtnEl = document.getElementById('notes-modal-save-btn');
+
+      const notesModalState = {
+        phaseId: null,
+        taskId: null,
+        triggerEl: null
+      };
+
+      function updateNotesModalCharCount(len) {
+        notesModalCharCountEl.textContent = `${len.toLocaleString('pt-BR')} / ${MAX_NOTE_LENGTH.toLocaleString('pt-BR')} caracteres`;
+      }
+
+      function formatModalTaskOptionText(task) {
+        const st = taskStateMap.get(task.id);
+        const marker = st && st.note.trim().length > 0 ? ' • (com nota)' : '';
+        return `${task.period} — ${task.title}${marker}`;
+      }
+
+      function refreshNotesModalSelectOptionLabel(taskId) {
+        const meta = taskMetaMap.get(taskId);
+        if (!meta) return;
+        for (const opt of notesModalTaskSelectEl.options) {
+          if (opt.value === taskId) {
+            opt.textContent = formatModalTaskOptionText(meta.task);
+            break;
+          }
+        }
+      }
+
+      function loadTaskIntoNotesModal(taskId) {
+        const state = taskStateMap.get(taskId);
+        if (!state) return;
+        notesModalState.taskId = taskId;
+        notesModalTaskSelectEl.value = taskId;
+        notesModalTextareaEl.value = state.note;
+        updateNotesModalCharCount(state.note.length);
+        notesModalStatusEl.textContent = state.note.length > 0 ? 'Salvo ✓' : 'Salvamento automático';
+      }
+
+      function openNotesModal(phaseId, taskId, triggerEl) {
+        const phase = phaseMetaMap.get(phaseId);
+        if (!phase) return;
+
+        notesModalState.phaseId = phaseId;
+        notesModalState.triggerEl = triggerEl || null;
+
+        notesModalPhaseBadgeEl.textContent = phase.badgeText || `F${phase.number}`;
+        notesModalPhaseWeeksEl.textContent = phase.weeks;
+        notesModalTitleEl.textContent = `Fase ${phase.number}: ${phase.title}`;
+
+        const frag = document.createDocumentFragment();
+        for (const task of phase.tasks) {
+          const opt = document.createElement('option');
+          opt.value = task.id;
+          opt.textContent = formatModalTaskOptionText(task);
+          frag.appendChild(opt);
+        }
+        notesModalTaskSelectEl.replaceChildren(frag);
+
+        const targetTaskId = taskStateMap.has(taskId) ? taskId : phase.tasks[0].id;
+        loadTaskIntoNotesModal(targetTaskId);
+
+        notesModalEl.hidden = false;
+        notesModalTextareaEl.focus();
+      }
+
+      function closeNotesModal() {
+        if (notesModalEl.hidden) return;
+        flushPendingNoteSave(notesModalState.taskId);
+        notesModalEl.hidden = true;
+        const returnFocusEl = notesModalState.triggerEl;
+        notesModalState.phaseId = null;
+        notesModalState.taskId = null;
+        notesModalState.triggerEl = null;
+        if (returnFocusEl && typeof returnFocusEl.focus === 'function') {
+          returnFocusEl.focus();
+        }
+      }
+
+      notesModalTaskSelectEl.addEventListener('change', () => {
+        flushPendingNoteSave(notesModalState.taskId);
+        loadTaskIntoNotesModal(notesModalTaskSelectEl.value);
+        notesModalTextareaEl.focus();
+      });
+
+      notesModalTextareaEl.addEventListener('input', () => {
+        if (!notesModalState.taskId) return;
+        handleNoteInput(notesModalState.taskId, notesModalTextareaEl.value);
+      });
+
+      notesModalSaveBtnEl.addEventListener('click', () => {
+        if (!notesModalState.taskId) return;
+        if (noteDebounceTimers.has(notesModalState.taskId)) {
+          window.clearTimeout(noteDebounceTimers.get(notesModalState.taskId));
+          noteDebounceTimers.delete(notesModalState.taskId);
+        }
+        commitTaskNote(notesModalState.taskId, notesModalTextareaEl.value, { persist: true });
+        refreshNotesModalSelectOptionLabel(notesModalState.taskId);
+        notesModalStatusEl.textContent = 'Salvo ✓';
+        showToast('Anotações salvas com sucesso!', 'success');
+        closeNotesModal();
+      });
+
+      notesModalCloseBtnEl.addEventListener('click', closeNotesModal);
+      notesModalXBtnEl.addEventListener('click', closeNotesModal);
+
+      notesModalEl.addEventListener('click', (event) => {
+        if (event.target === notesModalEl) {
+          closeNotesModal();
+        }
+      });
+
+      function togglePhaseAccordion(phaseId, forceState) {
+        const refs = domPhaseRefs.get(phaseId);
+        if (!refs) return;
+
+        const shouldOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !uiState.expandedPhases.has(phaseId);
+
+        if (shouldOpen) {
+          uiState.expandedPhases.add(phaseId);
+        } else {
+          uiState.expandedPhases.delete(phaseId);
+        }
+
+        refs.sectionEl.classList.toggle('is-open', shouldOpen);
+        refs.headerBtnEl.setAttribute('aria-expanded', String(shouldOpen));
+        persistState();
+      }
+
+      function setAllPhasesExpanded(expand) {
+        const activeTab = TAB_BY_ID.get(uiState.activeTab) || TABS[0];
+        const allowedModules = new Set(activeTab.moduleIds);
+
+        for (const phase of STUDY_PLAN) {
+          if (!allowedModules.has(phase.moduleId)) continue;
+          if (expand) {
+            uiState.expandedPhases.add(phase.id);
+          } else {
+            uiState.expandedPhases.delete(phase.id);
+          }
+          const refs = domPhaseRefs.get(phase.id);
+          refs.sectionEl.classList.toggle('is-open', expand);
+          refs.headerBtnEl.setAttribute('aria-expanded', String(expand));
+        }
+        persistState();
+      }
+
+      /* =====================================================================
+       * 9. BUSCA EM TEMPO REAL E FILTROS (RESPEITANDO A ABA ATIVA)
+       * ===================================================================== */
+      const searchInputEl = document.getElementById('search-input');
+      const clearSearchBtnEl = document.getElementById('clear-search-btn');
+      const statusFilterBtns = Array.from(document.querySelectorAll('[data-status-filter]'));
+
+      function applyFilters() {
+        const activeTab = TAB_BY_ID.get(uiState.activeTab) || TABS[0];
+        const allowedModules = new Set(activeTab.moduleIds);
+
+        const q = filterState.normalizedQuery;
+        const selectedScope = filterState.phaseOrModule;
+        const selectedStatus = filterState.status;
+
+        let tabTotalTasks = 0;
+        let totalVisibleTasks = 0;
+        const visibleByModule = new Map(MODULES.map((m) => [m.id, 0]));
+
+        for (const phase of STUDY_PLAN) {
+          const phaseRefs = domPhaseRefs.get(phase.id);
+          const phaseStat = phaseStatsMap.get(phase.id);
+
+          const inActiveTab = allowedModules.has(phase.moduleId);
+          if (inActiveTab) {
+            tabTotalTasks += phaseStat.total;
+          }
+
+          const scopeMatches =
+            inActiveTab &&
+            (selectedScope === 'all' ||
+              selectedScope === phase.id ||
+              selectedScope === phase.moduleId);
+
+          let visibleInPhase = 0;
+
+          if (scopeMatches) {
+            for (const taskId of phaseStat.taskIds) {
+              const state = taskStateMap.get(taskId);
+              const meta = taskMetaMap.get(taskId);
+              const taskRefs = domTaskRefs.get(taskId);
+
+              const statusMatches =
+                selectedStatus === 'all' ||
+                (selectedStatus === 'completed' && state.done) ||
+                (selectedStatus === 'pending' && !state.done);
+
+              let textMatches = true;
+              let matchedOnlyInNote = false;
+
+              if (q.length > 0) {
+                const inBase = meta.searchBase.includes(q);
+                const inNote = state.note.length > 0 && normalizeText(state.note).includes(q);
+                textMatches = inBase || inNote;
+                matchedOnlyInNote = !inBase && inNote;
+              }
+
+              const isVisible = statusMatches && textMatches;
+              taskRefs.itemEl.hidden = !isVisible;
+              taskRefs.noteMatchTagEl.hidden = !(isVisible && matchedOnlyInNote);
+
+              if (isVisible) {
+                visibleInPhase += 1;
+              }
+            }
+          } else {
+            for (const taskId of phaseStat.taskIds) {
+              domTaskRefs.get(taskId).itemEl.hidden = true;
+            }
+          }
+
+          const showPhase = scopeMatches && visibleInPhase > 0;
+          phaseRefs.sectionEl.hidden = !showPhase;
+
+          // Ao buscar ou filtrar uma fase específica, abre o accordion para facilitar visualização
+          if (showPhase && (q.length > 0 || selectedScope === phase.id)) {
+            phaseRefs.sectionEl.classList.add('is-open');
+            phaseRefs.headerBtnEl.setAttribute('aria-expanded', 'true');
+          } else if (showPhase) {
+            const persistedOpen = uiState.expandedPhases.has(phase.id);
+            phaseRefs.sectionEl.classList.toggle('is-open', persistedOpen);
+            phaseRefs.headerBtnEl.setAttribute('aria-expanded', String(persistedOpen));
+          }
+
+          if (showPhase) {
+            totalVisibleTasks += visibleInPhase;
+            visibleByModule.set(phase.moduleId, visibleByModule.get(phase.moduleId) + visibleInPhase);
+          }
+        }
+
+        for (const [modId, bannerEl] of domModuleBanners.entries()) {
+          bannerEl.hidden = (visibleByModule.get(modId) || 0) === 0;
+        }
+
+        emptyStateEl.hidden = totalVisibleTasks > 0;
+
+        const isFiltered = q.length > 0 || selectedScope !== 'all' || selectedStatus !== 'all';
+        visibleResultsCounterEl.textContent = isFiltered
+          ? `Exibindo ${totalVisibleTasks} de ${tabTotalTasks} tarefas`
+          : `${tabTotalTasks} tarefas em ${activeTab.label}`;
+      }
+
+      searchInputEl.addEventListener('input', () => {
+        filterState.query = searchInputEl.value;
+        filterState.normalizedQuery = normalizeText(searchInputEl.value.trim());
+        clearSearchBtnEl.hidden = searchInputEl.value.length === 0;
+        applyFilters();
+      });
+
+      clearSearchBtnEl.addEventListener('click', () => {
+        searchInputEl.value = '';
+        filterState.query = '';
+        filterState.normalizedQuery = '';
+        clearSearchBtnEl.hidden = true;
+        applyFilters();
+        searchInputEl.focus();
+      });
+
+      phaseFilterSelectEl.addEventListener('change', () => {
+        filterState.phaseOrModule = phaseFilterSelectEl.value;
+        applyFilters();
+      });
+
+      for (const btn of statusFilterBtns) {
+        btn.addEventListener('click', () => {
+          const nextStatus = btn.dataset.statusFilter;
+          filterState.status = nextStatus;
+          for (const other of statusFilterBtns) {
+            const active = other === btn;
+            other.classList.toggle('is-active', active);
+            other.setAttribute('aria-pressed', String(active));
+          }
+          applyFilters();
+        });
+      }
+
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        setAllPhasesExpanded(true);
+      });
+
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        setAllPhasesExpanded(false);
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        searchInputEl.value = '';
+        clearSearchBtnEl.hidden = true;
+        phaseFilterSelectEl.value = 'all';
+        filterState.query = '';
+        filterState.normalizedQuery = '';
+        filterState.phaseOrModule = 'all';
+        filterState.status = 'all';
+        for (const btn of statusFilterBtns) {
+          const active = btn.dataset.statusFilter === 'all';
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        }
+        applyFilters();
+      });
+
+      /* =====================================================================
+       * 10. EXPORTAR, IMPORTAR E LIMPAR PROGRESSO (COM MODAL)
+       * ===================================================================== */
+      const exportBtnEl = document.getElementById('export-btn');
+      const importBtnEl = document.getElementById('import-btn');
+      const importFileInputEl = document.getElementById('import-file-input');
+      const clearProgressBtnEl = document.getElementById('clear-progress-btn');
+
+      const resetModalEl = document.getElementById('reset-modal');
+      const cancelResetBtnEl = document.getElementById('cancel-reset-btn');
+      const confirmResetBtnEl = document.getElementById('confirm-reset-btn');
+
+      exportBtnEl.addEventListener('click', () => {
+        try {
+          const payload = buildSerializablePayload();
+          const jsonStr = JSON.stringify(payload, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+
+          const today = new Date().toISOString().slice(0, 10);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `backup-caderno-estudos-${today}.json`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast('Backup exportado com sucesso!', 'success');
+        } catch (err) {
+          showToast('Não foi possível exportar o backup.', 'error');
+        }
+      });
+
+      importBtnEl.addEventListener('click', () => {
+        importFileInputEl.value = '';
+        importFileInputEl.click();
+      });
+
+      importFileInputEl.addEventListener('change', () => {
+        const file = importFileInputEl.files && importFileInputEl.files[0];
+        if (!file) return;
+
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('Arquivo muito grande. Selecione um backup JSON válido.', 'error');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const validation = validateBackupPayload(parsed);
+
+            if (!validation.valid) {
+              showToast(`Backup inválido: ${validation.error}`, 'error');
+              return;
+            }
+
+            applyValidatedData(validation.data);
+            syncAllTaskAndPhaseDOM();
+            persistState();
+            showToast('Backup importado e validado com sucesso!', 'success');
+          } catch (err) {
+            showToast('Erro ao ler o arquivo: verifique se é um JSON válido.', 'error');
+          }
+        };
+        reader.onerror = () => {
+          showToast('Não foi possível ler o arquivo selecionado.', 'error');
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      function openResetModal() {
+        resetModalEl.hidden = false;
+        cancelResetBtnEl.focus();
+      }
+
+      function closeResetModal() {
+        resetModalEl.hidden = true;
+        clearProgressBtnEl.focus();
+      }
+
+      clearProgressBtnEl.addEventListener('click', openResetModal);
+      cancelResetBtnEl.addEventListener('click', closeResetModal);
+
+      resetModalEl.addEventListener('click', (event) => {
+        if (event.target === resetModalEl) {
+          closeResetModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (!notesModalEl.hidden) {
+          closeNotesModal();
+        } else if (!resetModalEl.hidden) {
+          closeResetModal();
+        }
+      });
+
+      confirmResetBtnEl.addEventListener('click', () => {
+        closeNotesModal();
+        applyValidatedData({
+          tasks: new Map(),
+          completedCycles: 0,
+          muted: pomodoro.muted,
+          activeTab: uiState.activeTab,
+          expandedPhases: new Set(['phase-1', 'phase-en-1']),
+          lastSavedAt: Date.now()
+        });
+        syncAllTaskAndPhaseDOM();
+        persistState();
+        closeResetModal();
+        showToast('Todo o progresso foi limpo. Bom recomeço!', 'info');
+      });
+
+      /* =====================================================================
+       * 11. TEMPORIZADOR POMODORO + WEB AUDIO API
+       * ===================================================================== */
+      const POMODORO_MODES = {
+        focus: { durationSec: 25 * 60, label: 'Hora de Foco', color: '#F48FB1' },
+        short: { durationSec: 5 * 60, label: 'Pausa Curta', color: '#80CBC4' },
+        long: { durationSec: 15 * 60, label: 'Pausa Longa', color: '#B39DDB' }
+      };
+
+      const RING_RADIUS = 76;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+      const pomoRingEl = document.getElementById('pomo-ring-progress');
+      const pomoTimeEl = document.getElementById('pomo-time-display');
+      const pomoCaptionEl = document.getElementById('pomo-mode-caption');
+      const pomoCyclesBadgeEl = document.getElementById('pomo-cycles-badge');
+      const pomoStartBtnEl = document.getElementById('pomo-start-btn');
+      const pomoPauseBtnEl = document.getElementById('pomo-pause-btn');
+      const pomoResetBtnEl = document.getElementById('pomo-reset-btn');
+      const pomoMuteBtnEl = document.getElementById('pomo-mute-btn');
+      const pomoSoundLabelEl = document.getElementById('pomo-sound-label');
+      const pomoTestSoundBtnEl = document.getElementById('pomo-test-sound-btn');
+      const pomoModeBtns = Array.from(document.querySelectorAll('[data-pomo-mode]'));
+
+      pomoRingEl.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
+
+      const BASE_DOC_TITLE = document.title;
+
+      const pomodoro = {
+        mode: 'focus',
+        remainingSec: POMODORO_MODES.focus.durationSec,
+        running: false,
+        endTimestamp: null,
+        intervalId: null,
+        completedCycles: 0,
+        muted: false,
+        audioCtx: null
+      };
+
+      function getAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!pomodoro.audioCtx) {
+          pomodoro.audioCtx = new AudioCtx();
+        }
+        if (pomodoro.audioCtx.state === 'suspended') {
+          pomodoro.audioCtx.resume().catch(() => {});
+        }
+        return pomodoro.audioCtx;
+      }
+
+      function playGentleChime(force = false) {
+        if (pomodoro.muted && !force) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        // Acorde suave de sininho (Dó5 -> Mi5 -> Sol5 -> Dó6)
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const now = ctx.currentTime;
+
+        notes.forEach((freq, idx) => {
+          const startAt = now + idx * 0.16;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, startAt);
+
+          gain.gain.setValueAtTime(0.0001, startAt);
+          gain.gain.linearRampToValueAtTime(0.11, startAt + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.75);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(startAt);
+          osc.stop(startAt + 0.8);
+        });
+      }
+
+      function formatClock(totalSeconds) {
+        const safeSec = Math.max(0, Math.ceil(totalSeconds));
+        const mins = Math.floor(safeSec / 60);
+        const secs = safeSec % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function renderPomodoroUI() {
+        const modeCfg = POMODORO_MODES[pomodoro.mode];
+        const formatted = formatClock(pomodoro.remainingSec);
+
+        pomoTimeEl.textContent = formatted;
+        pomoCaptionEl.textContent = pomodoro.running ? `${modeCfg.label} • em andamento` : modeCfg.label;
+
+        const cycleWord = pomodoro.completedCycles === 1 ? 'ciclo' : 'ciclos';
+        pomoCyclesBadgeEl.textContent = `${pomodoro.completedCycles} ${cycleWord}`;
+
+        const ratio = Math.min(1, Math.max(0, pomodoro.remainingSec / modeCfg.durationSec));
+        const offset = RING_CIRCUMFERENCE * (1 - ratio);
+        pomoRingEl.style.strokeDashoffset = String(offset);
+        pomoRingEl.style.stroke = modeCfg.color;
+
+        pomoStartBtnEl.disabled = pomodoro.running;
+        pomoPauseBtnEl.disabled = !pomodoro.running;
+
+        pomoSoundLabelEl.textContent = pomodoro.muted ? 'Som suave: Desligado' : 'Som suave: Ligado';
+        pomoMuteBtnEl.setAttribute('aria-pressed', String(pomodoro.muted));
+
+        for (const btn of pomoModeBtns) {
+          const active = btn.dataset.pomoMode === pomodoro.mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        }
+
+        document.title = pomodoro.running ? `(${formatted}) ${BASE_DOC_TITLE}` : BASE_DOC_TITLE;
+      }
+
+      function stopPomodoroInterval() {
+        if (pomodoro.intervalId !== null) {
+          window.clearInterval(pomodoro.intervalId);
+          pomodoro.intervalId = null;
+        }
+        pomodoro.running = false;
+        pomodoro.endTimestamp = null;
+      }
+
+      function handlePomodoroComplete() {
+        stopPomodoroInterval();
+        pomodoro.remainingSec = 0;
+
+        if (pomodoro.mode === 'focus') {
+          pomodoro.completedCycles += 1;
+          persistState();
+          playGentleChime();
+          showToast('Ciclo de foco concluído! Que tal uma pausa curtinha?', 'success');
+        } else {
+          playGentleChime();
+          showToast('Pausa finalizada! Pronta para voltar ao foco?', 'info');
+        }
+
+        // Reseta para a duração padrão do modo atual após concluir
+        pomodoro.remainingSec = POMODORO_MODES[pomodoro.mode].durationSec;
+        renderPomodoroUI();
+      }
+
+      function startPomodoro() {
+        if (pomodoro.running) return;
+        getAudioContext(); // destrava áudio no gesto do usuário
+
+        if (pomodoro.remainingSec <= 0) {
+          pomodoro.remainingSec = POMODORO_MODES[pomodoro.mode].durationSec;
+        }
+
+        pomodoro.running = true;
+        pomodoro.endTimestamp = Date.now() + pomodoro.remainingSec * 1000;
+
+        pomodoro.intervalId = window.setInterval(() => {
+          const diffMs = pomodoro.endTimestamp - Date.now();
+          if (diffMs <= 0) {
+            handlePomodoroComplete();
+            return;
+          }
+          pomodoro.remainingSec = Math.ceil(diffMs / 1000);
+          renderPomodoroUI();
+        }, 250);
+
+        renderPomodoroUI();
+      }
+
+      function pausePomodoro() {
+        if (!pomodoro.running) return;
+        const diffMs = Math.max(0, pomodoro.endTimestamp - Date.now());
+        pomodoro.remainingSec = Math.ceil(diffMs / 1000);
+        stopPomodoroInterval();
+        renderPomodoroUI();
+      }
+
+      function resetPomodoro() {
+        stopPomodoroInterval();
+        pomodoro.remainingSec = POMODORO_MODES[pomodoro.mode].durationSec;
+        renderPomodoroUI();
+      }
+
+      function switchPomodoroMode(nextMode) {
+        if (!Object.prototype.hasOwnProperty.call(POMODORO_MODES, nextMode)) return;
+        stopPomodoroInterval();
+        pomodoro.mode = nextMode;
+        pomodoro.remainingSec = POMODORO_MODES[nextMode].durationSec;
+        renderPomodoroUI();
+      }
+
+      pomoStartBtnEl.addEventListener('click', startPomodoro);
+      pomoPauseBtnEl.addEventListener('click', pausePomodoro);
+      pomoResetBtnEl.addEventListener('click', resetPomodoro);
+
+      for (const btn of pomoModeBtns) {
+        btn.addEventListener('click', () => {
+          switchPomodoroMode(btn.dataset.pomoMode);
+        });
+      }
+
+      pomoMuteBtnEl.addEventListener('click', () => {
+        pomodoro.muted = !pomodoro.muted;
+        persistState();
+        renderPomodoroUI();
+      });
+
+      pomoTestSoundBtnEl.addEventListener('click', () => {
+        playGentleChime(true);
+      });
+
+      /* =====================================================================
+       * 12. BOOTSTRAP DA APLICAÇÃO
+       * ===================================================================== */
+      initIndexes();
+      loadFromLocalStorage();
+      buildPhasesDOM();
+      buildGuideDOM();
+      syncAllTaskAndPhaseDOM();
+    })();
+  </script>
+</body>
+</html>
